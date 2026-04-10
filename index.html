@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft 模擬試験 PL-900 / AB-900</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --c-bg: #f5f4f0; --c-surface: #ffffff; --c-border: #e2e0d8;
+    --c-text: #1a1a1a; --c-muted: #666660;
+    --c-pl: #0F4C81; --c-pl-light: #e8f0f8;
+    --c-ab: #0D6B4E; --c-ab-light: #e6f4f0;
+    --c-mix: #5C3D8F;
+    --c-ok: #2E7D32; --c-ok-bg: #f0f7f0;
+    --c-ng: #C62828; --c-ng-bg: #fdf0f0;
+    --r: 8px; --rl: 12px;
+  }
+  body { font-family: 'Segoe UI','Yu Gothic UI','Meiryo UI',sans-serif; background: var(--c-bg); color: var(--c-text); min-height: 100vh; padding: 24px 16px 40px; line-height: 1.6; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .hd { text-align: center; margin-bottom: 32px; }
+  .hd-title { font-size: 22px; font-weight: 600; letter-spacing: -.3px; margin-bottom: 4px; }
+  .hd-sub { font-size: 13px; color: var(--c-muted); }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* LOGIN */
+  .login-card { background: var(--c-surface); border: 1.5px solid var(--c-border); border-radius: var(--rl); padding: 32px 28px; max-width: 360px; margin: 0 auto; }
+  .login-card h2 { font-size: 16px; font-weight: 600; text-align: center; margin-bottom: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 12px; color: var(--c-muted); margin-bottom: 6px; letter-spacing: .04em; }
+  .field input { width: 100%; padding: 10px 12px; border: 1.5px solid var(--c-border); border-radius: var(--r); font-size: 14px; font-family: inherit; color: var(--c-text); background: var(--c-bg); outline: none; transition: border-color .15s; }
+  .field input:focus { border-color: var(--c-pl); background: #fff; }
+  .login-btn { width: 100%; padding: 12px; background: var(--c-text); color: #fff; border: none; border-radius: var(--r); font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; margin-top: 8px; transition: opacity .15s; }
+  .login-btn:hover { opacity: .85; }
+  .login-err { font-size: 13px; color: var(--c-ng); text-align: center; margin-top: 12px; min-height: 20px; }
+
+  /* START */
+  .sec-lbl { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); margin-bottom: 10px; }
+  .card-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 24px; }
+  .sel { background: var(--c-surface); border: 1.5px solid var(--c-border); border-radius: var(--r); padding: 14px 12px; cursor: pointer; text-align: center; transition: border-color .15s; }
+  .sel:hover { border-color: #aaa; }
+  .sel.on.pl  { border-color: var(--c-pl);  background: var(--c-pl-light); }
+  .sel.on.ab  { border-color: var(--c-ab);  background: var(--c-ab-light); }
+  .sel.on.mix { border-color: var(--c-mix); background: #f0ecf8; }
+  .sel.on.n   { border-color: var(--c-pl);  background: #eef3f9; }
+  .sel-lbl { font-size: 11px; color: var(--c-muted); margin-bottom: 4px; }
+  .sel-val { font-size: 15px; font-weight: 600; }
+  .start-btn { width: 100%; padding: 14px; background: var(--c-text); color: #fff; border: none; border-radius: var(--r); font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; transition: opacity .15s; }
+  .start-btn:hover { opacity: .85; }
+
+  /* EXAM */
+  .ex-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .badge { font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 4px 10px; border-radius: 99px; }
+  .b-pl { background: var(--c-pl-light); color: var(--c-pl); }
+  .b-ab { background: var(--c-ab-light); color: var(--c-ab); }
+  .timer { font-size: 13px; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  .prog-bg { height: 3px; background: var(--c-border); border-radius: 99px; margin-bottom: 20px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--c-pl); border-radius: 99px; transition: width .4s; }
+  .q-meta { font-size: 12px; color: var(--c-muted); margin-bottom: 10px; }
+  .q-text { font-size: 16px; font-weight: 600; margin-bottom: 18px; line-height: 1.65; }
+  .opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .opt { text-align: left; padding: 13px 15px; background: var(--c-surface); border: 1.5px solid var(--c-border); border-radius: var(--r); cursor: pointer; font-size: 14px; color: var(--c-text); font-family: inherit; line-height: 1.5; transition: border-color .12s, background .12s; }
+  .opt:hover:not(:disabled) { border-color: #999; background: #fafaf8; }
+  .opt:disabled { cursor: default; }
+  .opt.ok { background: var(--c-ok-bg); border-color: var(--c-ok); color: #1a3d1b; }
+  .opt.ng { background: var(--c-ng-bg); border-color: var(--c-ng); color: #4a1010; }
+  .exp { background: #fafaf8; border-left: 3px solid var(--c-border); padding: 12px 14px; font-size: 13px; color: var(--c-muted); border-radius: 0 var(--r) var(--r) 0; margin-bottom: 16px; display: none; line-height: 1.7; }
+  .exp.show { display: block; }
+  .nav { display: flex; justify-content: flex-end; gap: 8px; }
+  .btn { padding: 10px 20px; background: var(--c-surface); border: 1.5px solid var(--c-border); border-radius: var(--r); font-size: 14px; font-weight: 500; cursor: pointer; color: var(--c-text); font-family: inherit; transition: background .12s; }
+  .btn:hover { background: #f0efeb; }
+  .btn.pr { background: var(--c-text); color: #fff; border-color: var(--c-text); }
+  .btn.pr:hover { opacity: .85; }
+
+  /* RESULT */
+  .chip { display: inline-block; padding: 6px 16px; border-radius: 99px; font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+  .chip.pass { background: var(--c-ok-bg); color: var(--c-ok); }
+  .chip.fail { background: var(--c-ng-bg); color: var(--c-ng); }
+  .stat-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-bottom: 28px; }
+  .stat { background: var(--c-surface); border: 1.5px solid var(--c-border); border-radius: var(--r); padding: 14px; text-align: center; }
+  .stat-lbl { font-size: 11px; color: var(--c-muted); margin-bottom: 6px; }
+  .stat-val { font-size: 26px; font-weight: 700; }
+  .rv-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .rv-ttl { font-size: 13px; font-weight: 600; }
+  .f-row { display: flex; gap: 6px; }
+  .fb { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--c-border); background: var(--c-surface); font-size: 11px; cursor: pointer; color: var(--c-muted); font-family: inherit; transition: all .12s; }
+  .fb.on { background: var(--c-text); color: #fff; border-color: var(--c-text); }
+  .rv-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; max-height: 300px; overflow-y: auto; }
+  .rv-item { padding: 10px 12px; background: var(--c-surface); border: 1.5px solid var(--c-border); border-radius: var(--r); cursor: pointer; transition: background .12s; }
+  .rv-item:hover { background: #fafaf8; }
+  .rv-item.w { border-left: 3px solid var(--c-ng); }
+  .rv-item.o { border-left: 3px solid var(--c-ok); }
+  .rv-id { font-size: 10px; color: var(--c-muted); margin-bottom: 2px; }
+  .rv-q  { font-size: 13px; }
+  .ra { display: flex; gap: 8px; }
+  .ra .btn { flex: 1; text-align: center; }
+
+  @media(max-width:500px){
+    .card-grid,.stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div class="hd-title">Microsoft 認定資格 模擬試験</div>
+    <div class="hd-sub">PL-900 / AB-900 対策問題集</div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="s-login" class="screen active">
+    <div class="login-card">
+      <h2>ログイン</h2>
+      <div class="field">
+        <label>ID</label>
+        <input type="text" id="inp-id" placeholder="IDを入力" autocomplete="username" onkeydown="if(event.key==='Enter')login()">
+      </div>
+      <div class="field">
+        <label>パスワード</label>
+        <input type="password" id="inp-pw" placeholder="パスワードを入力" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+      </div>
+      <button class="login-btn" onclick="login()">ログイン</button>
+      <div class="login-err" id="login-err"></div>
+    </div>
+  </div>
+
+  <!-- START -->
+  <div id="s-start" class="screen">
+    <div class="sec-lbl">試験を選択</div>
+    <div class="card-grid" id="tg">
+      <div class="sel on pl" data-t="PL" onclick="selT(this)"><div class="sel-lbl">試験</div><div class="sel-val">PL-900</div></div>
+      <div class="sel ab"    data-t="AB" onclick="selT(this)"><div class="sel-lbl">試験</div><div class="sel-val">AB-900</div></div>
+      <div class="sel mix"   data-t="MX" onclick="selT(this)"><div class="sel-lbl">試験</div><div class="sel-val">両方混合</div></div>
+    </div>
+    <div class="sec-lbl">問題数を選択</div>
+    <div class="card-grid" id="cg">
+      <div class="sel on n" data-c="20" onclick="selC(this)"><div class="sel-lbl">問題数</div><div class="sel-val">20問</div></div>
+      <div class="sel n"    data-c="50" onclick="selC(this)"><div class="sel-lbl">問題数</div><div class="sel-val">50問</div></div>
+      <div class="sel n"    data-c="10" onclick="selC(this)"><div class="sel-lbl">問題数</div><div class="sel-val">ランダム10問</div></div>
+    </div>
+    <button class="start-btn" onclick="startExam()">試験を開始する →</button>
+  </div>
+
+  <!-- EXAM -->
+  <div id="s-exam" class="screen">
+    <div class="ex-top">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="badge" id="badge">PL-900</span>
+        <span style="font-size:12px;color:var(--c-muted)" id="qid"></span>
+      </div>
+      <span class="timer" id="timer">00:00</span>
+    </div>
+    <div class="prog-bg"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+    <div class="q-meta" id="qmeta"></div>
+    <div class="q-text" id="qtxt"></div>
+    <div class="opts" id="opts"></div>
+    <div class="exp" id="exp"></div>
+    <div class="nav">
+      <button class="btn" id="bskip" onclick="skipQ()">スキップ</button>
+      <button class="btn pr" id="bnext" style="display:none" onclick="nextQ()">次の問題 →</button>
+      <button class="btn pr" id="bfin"  style="display:none" onclick="showResult()">結果を見る</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="s-result" class="screen">
+    <div style="margin-bottom:20px;">
+      <div class="hd-title" style="margin-bottom:12px;">試験結果</div>
+      <span class="chip" id="rchip"></span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-lbl">正解数</div><div class="stat-val" id="sc"></div></div>
+      <div class="stat"><div class="stat-lbl">正解率</div><div class="stat-val" id="sp"></div></div>
+      <div class="stat"><div class="stat-lbl">所要時間</div><div class="stat-val" id="st"></div></div>
+    </div>
+    <div class="rv-hd">
+      <span class="rv-ttl">問題の復習</span>
+      <div class="f-row">
+        <button class="fb on" onclick="filt('all',this)">すべて</button>
+        <button class="fb"    onclick="filt('w',this)">不正解</button>
+        <button class="fb"    onclick="filt('o',this)">正解</button>
+      </div>
+    </div>
+    <div class="rv-list" id="rvlist"></div>
+    <div class="ra">
+      <button class="btn" onclick="retryW()">不正解を再挑戦</button>
+      <button class="btn pr" onclick="goStart()">もう一度</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* AUTH */
+const CRED={id:'razona',pw:'kakunin'};
+function login(){
+  const id=document.getElementById('inp-id').value.trim();
+  const pw=document.getElementById('inp-pw').value;
+  if(id===CRED.id&&pw===CRED.pw){
+    document.getElementById('login-err').textContent='';
+    go('s-start');
+  } else {
+    document.getElementById('login-err').textContent='ID またはパスワードが正しくありません。';
+    document.getElementById('inp-pw').value='';
+    document.getElementById('inp-pw').focus();
+  }
+}
+
+/* DATA */
+const PL_Q=[
+  {id:"PL-01",q:"Microsoft Power Platform の主な価値として最も適切なものはどれですか。",opts:["高度な3Dモデリングを行うこと","ローコード/ノーコードで業務ソリューションを構築できること","OSを仮想化すること","ネットワーク機器を物理的に管理すること"],ans:1,exp:"Power Platform の中核価値は、ローコード/ノーコードでアプリ作成、業務自動化、データ活用、Web公開などを実現できる点です。"},
+  {id:"PL-02",q:"Power Platform におけるコネクタの価値として最も適切なものはどれですか。",opts:["端末のバッテリー寿命を延ばす","外部サービスやデータを統合する","ネットワーク帯域を物理的に増やす","Power Apps を C++ に変換する"],ans:1,exp:"コネクタは、Microsoft 製品や外部サービスと接続し、データ連携や業務自動化を実現するための基本要素です。"},
+  {id:"PL-03",q:"Microsoft Dataverse の説明として最も適切なものはどれですか。",opts:["単なるファイル共有フォルダー","Power Platform 用の構造化データ基盤","画像編集専用ツール","Teams 会議専用機能"],ans:1,exp:"Dataverse は、テーブル、列、リレーションシップ、ビジネスロジックなどを用いて業務データを構造化して扱うための基盤です。"},
+  {id:"PL-04",q:"Dataverse の構成要素の組み合わせとして正しいものはどれですか。",opts:["テーブル、列、リレーションシップ","スライド、マクロ、ブックマーク","VLAN、ルーター、スイッチ","ピクセル、レイヤー、ブラシ"],ans:0,exp:"Dataverse の基本概念として、テーブル、列、リレーションシップは必須の理解ポイントです。"},
+  {id:"PL-05",q:"Power Platform の『環境』の主な目的として最も適切なものはどれですか。",opts:["PC の CPU 温度を管理する","アプリやデータを用途・部門・開発段階ごとに分離して管理する","会議室予約を自動化する","メール本文を暗号化する"],ans:1,exp:"環境は、開発・検証・本番や部門単位などでソリューションを分けて管理するための単位です。"},
+  {id:"PL-06",q:"Power Platform の管理とガバナンスに含まれる説明として適切なものはどれですか。",opts:["セキュリティモデルや管理センターを理解する","Illustrator のレイヤー構造を理解する","物理サーバーのラック配置を理解する","プリンターの給紙設定だけを理解する"],ans:0,exp:"学習範囲には、セキュリティモデル、環境、各種管理センター、データプライバシーとアクセシビリティが含まれます。"},
+  {id:"PL-07",q:"現場担当者が自由度高く画面レイアウトを設計したい場合、最も適した Power Apps はどれですか。",opts:["モデル駆動型アプリ","キャンバスアプリ","Power Pages","Power BI"],ans:1,exp:"キャンバスアプリはレイアウト自由度が高く、利用シーンに合わせて画面を細かく設計できます。"},
+  {id:"PL-08",q:"Dataverse のテーブルを中心に業務アプリを素早く構成したい場合、最も適したものはどれですか。",opts:["キャンバスアプリ","モデル駆動型アプリ","SharePoint ページ","Outlook 予定表"],ans:1,exp:"モデル駆動型アプリは Dataverse のデータ構造を基盤としてフォームやビューを中心に構築します。"},
+  {id:"PL-09",q:"キャンバスアプリでレスポンシブなページを作る際に役立つものはどれですか。",opts:["コンテナー","配布リスト","保持ポリシー","条件付きアクセス"],ans:0,exp:"コンテナーを使うと、画面サイズに応じて要素を並べ替えたり伸縮させたりしやすくなります。"},
+  {id:"PL-10",q:"作成したキャンバスアプリを他のユーザーに利用させるための基本操作として適切なものはどれですか。",opts:["アプリを共有する","PC を再起動する","Teams をアンインストールする","ルーターを交換する"],ans:0,exp:"作成したキャンバスアプリは共有設定により、他のユーザーやグループへ利用権限を付与できます。"},
+  {id:"PL-11",q:"請求書の承認処理など、クラウド上の SaaS 同士を連携して自動化したい場合に最も適したものはどれですか。",opts:["デスクトップフロー","クラウドフロー","Power Pages","SharePoint 列書式設定"],ans:1,exp:"承認、Outlook、Teams、SharePoint などのクラウドサービス連携にはクラウドフローが向いています。"},
+  {id:"PL-12",q:"毎朝9時に定期実行するフローを作りたい場合、最も適切なトリガーはどれですか。",opts:["インスタント","自動化","スケジュール","手動アップロード"],ans:2,exp:"定時実行のフローは、スケジュールトリガーを使って起動します。"},
+  {id:"PL-13",q:"Power Automate のクラウドフローで、コネクタのトリガーとアクションは何のために使われますか。",opts:["画面デザインだけを変更するため","処理の開始条件と実行処理を定義するため","CPU クロックを変更するため","ライセンス費用を自動値引きするため"],ans:1,exp:"トリガーは開始条件、アクションはその後に実行する処理を表します。"},
+  {id:"PL-14",q:"Power Automate の『プロセスマイニング』の主な目的として最も適切なものはどれですか。",opts:["手作業の業務プロセスを分析し、改善点を見つける","Web サイトの色を自動で変更する","モバイル端末を物理的に修理する","Teams 会議を録音する"],ans:0,exp:"プロセスマイニングは、実際の業務手順を可視化してボトルネックや改善余地を見つけるための考え方です。"},
+  {id:"PL-15",q:"作成したクラウドフローが想定どおり動くか確認したい場合、適切な行為はどれですか。",opts:["フローをテストし、実行結果を監視する","ルーターを初期化する","Word のフォントを変更する","Exchange の配布リストを削除する"],ans:0,exp:"Power Automate では、作成後にテスト・実行履歴確認・監視を行うことが基本です。"},
+  {id:"PL-16",q:"顧客向けセルフサービスサイトを構築したい場合、最も適したサービスはどれですか。",opts:["Power Pages","Power BI","Exchange Online","Microsoft Defender XDR"],ans:0,exp:"Power Pages は、外部向けサイトやセルフサービスポータルの構築に適しています。"},
+  {id:"PL-17",q:"Power Pages の学習項目に含まれるものはどれですか。",opts:["セキュリティの概念","VLAN 設計","BIOS 更新","GPU ドライバー管理"],ans:0,exp:"Power Pages 領域では、ユースケース、作成方法、セキュリティ概念などが含まれます。"},
+  {id:"PL-18",q:"Copilot を使って Power Pages サイトを作成・変更する機能は、どの試験領域に含まれますか。",opts:["Power Pages の機能","Exchange Online の移行","ネットワーク設計","Excel ピボットテーブル"],ans:0,exp:"Power Pages では、Copilot を利用したサイト作成や変更の考え方も学習対象です。"},
+  {id:"PL-19",q:"Power FX の説明として最も適切なものはどれですか。",opts:["Power Platform における低コードの数式言語","画像圧縮専用エンジン","Teams 会議の録画形式","SQL Server のバックアップ方式"],ans:0,exp:"Power FX は、Power Platform の各種アプリで使われる低コード向けの数式言語です。"},
+  {id:"PL-20",q:"会話型のエージェントや Copilot 体験の構築価値を理解するうえで、学習ガイドに含まれているものはどれですか。",opts:["Copilot Studio","Hyper-V Manager","Active Directory の物理構築","Azure 仮想マシンのサイズ変更"],ans:0,exp:"PL-900 では、Copilot と生成 AI の価値に加えて Copilot Studio の価値も範囲に含まれます。"},
+  {id:"PL-21",q:"Power Platform と Microsoft 365 サービスの連携価値として最も適切なものはどれですか。",opts:["Teams や Outlook と組み合わせて業務体験を拡張できる","必ずオンプレミス専用になる","Power Platform だけでは認証できなくなる","SharePoint を使えなくする"],ans:0,exp:"Power Platform は Microsoft 365 と組み合わせることで、通知、承認、共同作業などの業務体験を拡張できます。"},
+  {id:"PL-22",q:"Dataverse と従来型データベースの違いとして適切なものはどれですか。",opts:["Dataverse には業務アプリ向けのセキュリティやビジネスロジックの仕組みがある","Dataverse は画像しか保存できない","Dataverse はネットワーク機器の設定専用である","従来型データベースでは表を作れない"],ans:0,exp:"Dataverse は業務アプリ向けに、セキュリティ、リレーション、ビジネスロジックなどを統合して扱いやすい点が特徴です。"},
+  {id:"PL-23",q:"Dataverse のビジネスロジックの例として適切なものはどれですか。",opts:["ビジネスルールや計算列などで業務条件を実装する","Wi-Fi の電波強度を調整する","PC のファン回転数を上げる","PowerPoint のアニメーションを設定する"],ans:0,exp:"Dataverse では、ビジネスルールや計算列などを使ってデータに対する業務ルールを表現できます。"},
+  {id:"PL-24",q:"Dataverse のデータを外部から取り込む・外部へ出す観点で適切な説明はどれですか。",opts:["インポートとエクスポートの選択肢が用意されている","データの入出力は一切できない","Excel との連携だけが禁止されている","常に手入力しか使えない"],ans:0,exp:"学習範囲には、Dataverse のインポートやエクスポートの選択肢を理解することが含まれています。"},
+  {id:"PL-25",q:"Power Platform の管理センターやポータルを理解する目的として最も適切なものはどれですか。",opts:["管理対象や操作場所を適切に見分けるため","スマートフォンの画面サイズを拡大するため","PowerPoint の図形を自動整列するため","ローカルプリンターを共有するため"],ans:0,exp:"Power Platform では、用途ごとに管理センターやポータルが異なるため、何をどこで管理するかの理解が重要です。"},
+  {id:"PL-26",q:"Power Platform がサポートするデータプライバシーとアクセシビリティに関する理解として適切なものはどれですか。",opts:["業務アプリでもプライバシーやアクセシビリティを考慮する必要がある","アクセシビリティは印刷物にしか関係しない","データプライバシーはネットワーク機器だけの話である","Power Platform では一切考慮しなくてよい"],ans:0,exp:"管理とガバナンスの観点では、データプライバシーとアクセシビリティを含めて理解することが求められます。"},
+  {id:"PL-27",q:"キャンバスアプリでよく使う『コントロール』の説明として適切なものはどれですか。",opts:["ボタンやテキスト入力など、画面を構成する部品","ライセンスの契約書のこと","物理キーボードの配列のこと","Azure リージョンのこと"],ans:0,exp:"コントロールは、ボタン、ラベル、入力欄などの画面部品を指します。"},
+  {id:"PL-28",q:"キャンバスアプリでデータソースに接続する方法として適切なものはどれですか。",opts:["コネクタを使って接続する","画像ファイルを埋め込むだけで接続できる","PC の再起動だけで接続できる","常に SQL 文を手書きする必要がある"],ans:0,exp:"キャンバスアプリでは、各種コネクタを通じて SharePoint、Dataverse、Outlook などのデータソースに接続します。"},
+  {id:"PL-29",q:"キャンバスアプリにおける Copilot controls の理解として適切なものはどれですか。",opts:["Copilot を使った操作体験を組み込むための要素である","画像の解像度だけを上げる機能である","PC の起動時間を短くする機能である","Teams 会議の背景だけを変更する機能である"],ans:0,exp:"学習範囲には、Copilot controls の機能や使いどころを理解することが含まれます。"},
+  {id:"PL-30",q:"モデル駆動型アプリの機能として最も関係が深いものはどれですか。",opts:["フォームやビューを中心としたデータ操作","自由なピクセル単位のUIレイアウトのみ","動画編集のタイムライン","物理機器の遠隔操作"],ans:0,exp:"モデル駆動型アプリは、Dataverse 上のデータをフォームやビューで扱う業務アプリに向いています。"},
+  {id:"PL-31",q:"Power Automate のデスクトップフローに向くユースケースはどれですか。",opts:["ローカルアプリの操作を自動化したい場合","Power Pages サイトを公開したい場合","Dataverse の列を設計したい場合","Teams 会議の背景を変えたい場合"],ans:0,exp:"デスクトップフローは、PC 上のアプリケーションや繰り返し手作業の自動化に向いています。"},
+  {id:"PL-32",q:"Power Automate のクラウドフローテンプレートの利点として適切なものはどれですか。",opts:["ゼロから作らずに代表的な自動化を素早く始められる","必ず自社要件に100%一致する","ネットワーク機器を初期化できる","ライセンス契約を自動締結できる"],ans:0,exp:"テンプレートを使うと、よくある自動化シナリオを短時間で作り始められます。"},
+  {id:"PL-33",q:"Power Automate の承認機能のユースケースとして最も適切なものはどれですか。",opts:["申請書や依頼の承認フローを回す","PC の故障部品を交換する","画像の色味を補正する","Teams チャネル名をランダム生成する"],ans:0,exp:"承認フローは、申請やレビューなど、承認者が判断する業務プロセスの自動化に向いています。"},
+  {id:"PL-34",q:"Power Automate に含まれるアプリや機能として適切なものはどれですか。",opts:["Power Automate for Desktop やモバイルアプリ、maker portal","Word の差し込み印刷だけ","Visual Studio の拡張機能だけ","Windows のタスクマネージャーだけ"],ans:0,exp:"学習範囲には、Power Automate for Desktop、モバイル、maker portal などが含まれます。"},
+  {id:"PL-35",q:"『ボタンを押したら開始する』タイプのフローとして最も適切なものはどれですか。",opts:["インスタントクラウドフロー","スケジュールクラウドフロー","デスクトップフロー","Power Pages テンプレート"],ans:0,exp:"ユーザー操作をきっかけに起動するフローは、インスタントフローが基本です。"},
+  {id:"PL-36",q:"作成したクラウドフローをチームで使えるようにしたい場合、基本操作として適切なものはどれですか。",opts:["フローを共有する","PC の壁紙を統一する","ブラウザーの拡張機能を削除する","会議室のモニターを交換する"],ans:0,exp:"クラウドフローも共有設定によって、他のユーザーやチームに利用させることができます。"},
+  {id:"PL-37",q:"Power Pages でサイトを作る方法として学習対象に含まれるものはどれですか。",opts:["サイト作成の複数の方法を理解すること","必ず HTML を手書きすること","Excel からしか作成できないこと","印刷設定だけを変更すること"],ans:0,exp:"Power Pages では、用途に応じた複数の作成方法を理解することが求められます。"},
+  {id:"PL-38",q:"Power Pages でページを変更したりコンポーネントを追加したりする目的として適切なものはどれですか。",opts:["サイトの内容や体験を用途に合わせて調整するため","PC の CPU 使用率を下げるため","Azure サブスクリプションを解約するため","物理スイッチの設定を変えるため"],ans:0,exp:"Power Pages では、ページ変更やコンポーネント構成により、必要な情報や操作体験を整えます。"},
+  {id:"PL-39",q:"Power Pages の代表的なユースケースとして最も適切なものはどれですか。",opts:["外部ユーザー向けの問い合わせ・申請・セルフサービスサイト","社内PCの BIOS 更新","動画編集ワークステーションの構築","メールサーバーの物理移設"],ans:0,exp:"Power Pages は、外部ユーザーに向けた申請・問い合わせ・情報提供サイトに向いています。"},
+  {id:"PL-40",q:"Power Pages と Power Apps の違いとして最も適切なものはどれですか。",opts:["Power Pages は主にWebサイト、Power Apps は主に業務アプリに向く","両者は完全に同じ製品である","Power Pages はデータを扱えない","Power Apps は共有できない"],ans:0,exp:"Power Pages は外部向けWeb体験、Power Apps は業務アプリ体験という使い分けが基本です。"},
+  {id:"PL-41",q:"Power FX の使いどころとして最も適切なものはどれですか。",opts:["アプリ内の計算や表示条件を表現する","物理ネットワーク構成を設計する","Windows カーネルを更新する","Web サーバーを増設する"],ans:0,exp:"Power FX は、条件分岐や計算などを低コードで記述する際に使います。"},
+  {id:"PL-42",q:"Power Platform における Copilot や生成 AI の価値として適切なものはどれですか。",opts:["作成や変更の補助によって業務アプリ開発の生産性を高める","常に人の確認なしで意思決定を確定する","ネットワーク帯域を物理的に増やす","ライセンスを自動で無料化する"],ans:0,exp:"Copilot や生成 AI は、作成、要約、変更提案などを支援し、生産性向上に寄与します。"},
+  {id:"PL-43",q:"Power Platform の複数サービスを組み合わせる代表例として適切なものはどれですか。",opts:["Power Apps で入力し、Dataverse に保存し、Power Automate で通知する","Power Pages で CPU を交換する","Power BI でネットワークケーブルを接続する","Dataverse で液晶モニターを修理する"],ans:0,exp:"Power Platform は各サービスを組み合わせて、入力・保存・自動化・公開まで一連の業務体験を作れます。"},
+  {id:"PL-44",q:"会話を通じて Dataverse のテーブルや列を作成・変更する話題が含まれるのは、どの領域ですか。",opts:["Dataverse の管理","Exchange Online の移行","PowerPoint の共同編集","Teams 会議の録画"],ans:0,exp:"現行の学習ガイドには、会話を通じたテーブルや列の作成・変更も含まれています。"},
+  {id:"PL-45",q:"Dataverse のデータを Excel などとやり取りする理解として適切なものはどれですか。",opts:["入出力の方法を理解することが重要である","Dataverse は外部ファイルと一切連携できない","常に画像形式でしか出力できない","PDF にしか出力できない"],ans:0,exp:"試験では、Dataverse データのインポート・エクスポートの考え方を理解しているかが問われます。"},
+  {id:"PL-46",q:"Power Platform のセキュリティモデルを理解する目的として最も適切なものはどれですか。",opts:["誰が何にアクセスできるかを適切に制御するため","PC の電源設定を自動変更するため","写真の解像度を調整するため","Teams の通知音を変更するため"],ans:0,exp:"セキュリティモデルは、ユーザーやロールごとのアクセス制御を考えるうえで重要です。"},
+  {id:"PL-47",q:"開発・検証・本番で環境を分ける理由として最も適切なものはどれですか。",opts:["変更の影響を管理しやすくするため","常にライセンス費用がゼロになるため","ネットワーク遅延を完全になくすため","PC の発熱を抑えるため"],ans:0,exp:"環境を分けることで、開発中の変更が本番へ不用意に影響することを防ぎやすくなります。"},
+  {id:"PL-48",q:"『画面自由度を優先する』か『データ構造中心で構築する』かでアプリ種別を選ぶ場合、正しい組み合わせはどれですか。",opts:["前者はキャンバスアプリ、後者はモデル駆動型アプリ","前者は Power Pages、後者は Excel","前者は Teams、後者は Outlook","前者は SharePoint、後者は Word"],ans:0,exp:"自由な画面設計ならキャンバスアプリ、Dataverse 中心ならモデル駆動型アプリが基本です。"},
+  {id:"PL-49",q:"Power Automate の文書自動化のユースケースとして最も適切なものはどれですか。",opts:["フォーム入力や承認結果に応じて文書処理を進める","GPU ドライバーを更新する","動画のフレーム補間を行う","無線LANのチャネルを変更する"],ans:0,exp:"Power Automate は、Forms や承認などと連携して文書処理を自動化するシナリオに向きます。"},
+  {id:"PL-50",q:"Copilot Studio の主な価値として最も適切なものはどれですか。",opts:["会話型エージェントや Copilot 体験を構築・拡張できる","Windows のレジストリを編集する","物理サーバーを増設する","Excel のセル幅だけを統一する"],ans:0,exp:"Copilot Studio は、会話型エージェントの構築や拡張を行うための基盤として理解するとよいです。"}
+];
+const AB_Q=[
+  {id:"AB-01",q:"組織のドメイン名や全体設定を確認・構成する中心的な管理画面はどれですか。",opts:["Microsoft 365 管理センター","Power BI サービス","Windows レジストリエディター","Visual Studio Code"],ans:0,exp:"Microsoft 365 管理センターは、ドメイン名や組織設定などの全体管理に使います。"},
+  {id:"AB-02",q:"メールボックスや配布リストの管理に最も適したものはどれですか。",opts:["Exchange Online 管理センター","SharePoint 管理センター","Teams 会議画面","Power Pages デザインスタジオ"],ans:0,exp:"メールボックスや配布リストは、Exchange Online 管理センターで扱う代表的な対象です。"},
+  {id:"AB-03",q:"SharePoint のサイト、ライブラリ、フォルダーの構成に最も関係するものはどれですか。",opts:["SharePoint 管理機能","Defender for Endpoint","Outlook カレンダー","Copilot Analytics だけ"],ans:0,exp:"SharePoint 管理では、サイト、ライブラリ、フォルダーとその権限設計を理解することが重要です。"},
+  {id:"AB-04",q:"チーム、チャネル、ポリシーの管理に最も関係する管理センターはどれですか。",opts:["Teams 管理センター","Exchange 管理センター","Purview ポータル","Certiport"],ans:0,exp:"Teams 管理センターでは、チーム、チャネル、ポリシーなどを管理します。"},
+  {id:"AB-05",q:"ゼロトラストの考え方に最も近いものはどれですか。",opts:["社内ネットワークは常に無条件で信頼する","明示的に検証し、最小権限でアクセスさせる","MFA を使わない","監査ログは不要"],ans:1,exp:"ゼロトラストでは、常に検証し、必要最小限の権限を与えることが基本です。"},
+  {id:"AB-06",q:"『認証』と最も関係が深いものはどれですか。",opts:["その人が誰であるかを確認すること","ファイルの色を変更すること","印刷設定を保存すること","アプリの画面レイアウトを調整すること"],ans:0,exp:"認証は、アクセスしてきた相手が誰であるかを確認する行為です。"},
+  {id:"AB-07",q:"条件付きアクセスの主な役割として最も適切なものはどれですか。",opts:["ユーザーや条件に応じてアクセス制御を適用する","Teams 会議の背景画像を変更する","Web パーツの色を変える","電源管理を最適化する"],ans:0,exp:"条件付きアクセスは、ユーザー、場所、デバイス状態などに応じてアクセス制御をかける仕組みです。"},
+  {id:"AB-08",q:"SSO（シングルサインオン）の主な利点として適切なものはどれですか。",opts:["1回の認証で複数のアプリにアクセスしやすくする","ライセンス費用を半額にする","PC を自動修理する","SharePoint サイトを自動生成する"],ans:0,exp:"SSO により、ユーザーは一度の認証で複数のサービスへアクセスしやすくなります。"},
+  {id:"AB-09",q:"Privileged Identity Management（PIM）の主な目的として最も適切なものはどれですか。",opts:["特権ロールの管理を強化する","社員の勤怠を記録する","Web サイトを公開する","メール署名を統一する"],ans:0,exp:"PIM は特権ロールを必要時だけ付与するなど、管理者権限の管理強化に役立ちます。"},
+  {id:"AB-10",q:"ユーザーと管理者のアクティビティを確認したい場合、何を確認するのが適切ですか。",opts:["監査ログ","壁紙設定","ブラウザー履歴だけ","PowerPoint の発表者ツール"],ans:0,exp:"監査ログを使うと、ユーザーや管理者の操作履歴を確認できます。"},
+  {id:"AB-11",q:"機密情報の外部送信を防ぐ代表的な Microsoft Purview 機能はどれですか。",opts:["DLP","Viva Engage","Bookings","Whiteboard"],ans:0,exp:"DLP は、機密情報の漏えい防止に関する代表的な Purview 機能です。"},
+  {id:"AB-12",q:"文書やメールに対して機密度に応じた保護を適用したい場合、最も関係が深いものはどれですか。",opts:["秘密度ラベル","Teams ステッカー","To Do リスト","Forms テーマ"],ans:0,exp:"秘密度ラベルは、文書やメールに機密度に応じた分類と保護を適用するために使います。"},
+  {id:"AB-13",q:"一定期間の保管や削除ルールに関わる概念として最も適切なものはどれですか。",opts:["リテンション","リボンUI","コンテナー","自動応答"],ans:0,exp:"リテンションは、情報をどのくらい保持し、いつ削除するかというルールの考え方です。"},
+  {id:"AB-14",q:"コンプライアンスリスクと推奨事項を把握するために使う代表的な機能はどれですか。",opts:["Compliance Manager","Paint","Snipping Tool","Windows Update"],ans:0,exp:"Compliance Manager は、コンプライアンス上のリスクや改善推奨を把握するために使います。"},
+  {id:"AB-15",q:"内部不正や内部リスクの兆候を把握する用途に最も関係するものはどれですか。",opts:["Insider Risk Management","Power Query","SharePoint ビュー書式設定","Excel 条件付き書式"],ans:0,exp:"Insider Risk Management は、内部リスクの兆候を見つけて調査するための機能です。"},
+  {id:"AB-16",q:"メールやファイルを横断的に検索し、調査や法務対応に役立てる機能として最も適切なものはどれですか。",opts:["eDiscovery のコンテンツ検索","Excel の置換","Teams の背景設定","Outlook のテーマ変更"],ans:0,exp:"eDiscovery のコンテンツ検索は、メールやファイルを横断的に検索する用途に使われます。"},
+  {id:"AB-17",q:"SharePoint で過剰共有を把握するために学習対象として含まれるものはどれですか。",opts:["データアクセスガバナンスレポート","Excel のピボットグラフ","Word の校閲履歴","Teams の絵文字パック"],ans:0,exp:"AB-900 では、SharePoint の過剰共有を確認するためのレポート活用も学習対象です。"},
+  {id:"AB-18",q:"Copilot とカスタムエージェントの関係について適切な説明はどれですか。",opts:["Copilot の組み込み機能と、用途に応じたカスタムエージェントは区別して理解する","両者は完全に同義である","カスタムエージェントは Exchange の別名である","Copilot は SharePoint サイト名のこと"],ans:0,exp:"AB-900 では、標準の Copilot 機能とカスタムエージェントを使い分けて理解することが重要です。"},
+  {id:"AB-19",q:"Copilot のライセンスに関する理解として適切なものはどれですか。",opts:["月間ライセンスモデルと従量課金制を比較して理解する","必ず永久無料である","物理サーバー購入が必須である","Teams を削除しないと使えない"],ans:0,exp:"Copilot には月間ライセンスモデルと従量課金の考え方があり、用途に応じて把握する必要があります。"},
+  {id:"AB-20",q:"Copilot やエージェントの導入状況や利用状況の把握に関して適切なものはどれですか。",opts:["Copilot Analytics や管理センターで監視できる","監視機能は学習範囲外である","紙の申請書でしか確認できない","利用状況は一切確認できない"],ans:0,exp:"Copilot Analytics や管理センターを使うと、導入状況や利用状況を把握できます。"},
+  {id:"AB-21",q:"ユーザーやグループに割り当てるライセンスの種類が重要な理由として最も適切なものはどれですか。",opts:["利用できる Microsoft 365 機能が変わるため","画面の明るさが変わるため","PC の重量が変わるため","ネットワーク配線が不要になるため"],ans:0,exp:"ライセンス種別によって、利用できる Microsoft 365 機能やサービス範囲が変わります。"},
+  {id:"AB-22",q:"組織のドメイン名や org settings を確認する場所として最も適切なものはどれですか。",opts:["Microsoft 365 管理センター","Power Automate maker portal","Power Pages デザインスタジオ","Teams 会議の参加画面"],ans:0,exp:"ドメインや組織設定は Microsoft 365 管理センターで確認・構成する代表項目です。"},
+  {id:"AB-23",q:"SharePoint サイトで適切なロールや権限を考える主な目的はどれですか。",opts:["必要な人に必要な範囲だけアクセスさせるため","ページの背景色を変えるため","動画の圧縮率を変えるため","PC のファンを静音化するため"],ans:0,exp:"SharePoint では、サイト権限を適切に設計することで情報共有と保護の両立を図ります。"},
+  {id:"AB-24",q:"Teams 管理センターで扱う代表的な対象として正しいものはどれですか。",opts:["チーム、チャネル、ポリシー","メールボックス、配布リスト、トランスポートルール","機密度ラベル、DLP ポリシー、eDiscovery ケース","Power Apps の画面コントロール"],ans:0,exp:"Teams 管理センターでは、チーム、チャネル、通話・会議関連ポリシーなどを扱います。"},
+  {id:"AB-25",q:"『認可』の説明として最も適切なものはどれですか。",opts:["認証された相手に何を許可するかを決めること","誰であるかを確認することだけ","物理サーバーを増設すること","PDF を印刷すること"],ans:0,exp:"認可は、認証されたユーザーにどのリソースへのアクセスを許可するかを決めることです。"},
+  {id:"AB-26",q:"Microsoft 365 のセキュリティ原則で『threat protection and intelligence』を理解する目的として適切なものはどれですか。",opts:["脅威を検知・把握し、対策につなげるため","PowerPoint のデザインテンプレートを選ぶため","SharePoint の配色を決めるため","Teams 会議の背景画像を変更するため"],ans:0,exp:"脅威保護とインテリジェンスは、攻撃や不審な活動を把握し対応するための考え方です。"},
+  {id:"AB-27",q:"Microsoft Defender XDR の理解として最も適切なものはどれですか。",opts:["複数領域の脅威情報を横断的に扱うセキュリティ機能群","WebサイトのHTML編集ツール","ファイル圧縮専用ソフト","メール署名を統一するツール"],ans:0,exp:"Defender XDR は、複数のセキュリティシグナルを横断して脅威を把握するための機能群です。"},
+  {id:"AB-28",q:"Microsoft Entra の機能として最も関係が深いものはどれですか。",opts:["ID とアクセスの管理","Power Pages サイトの配色調整","Teams 会議の録画編集","Excel マクロの作成"],ans:0,exp:"Microsoft Entra は、ID 管理やアクセス制御の中核となるサービスです。"},
+  {id:"AB-29",q:"組織で適切なセキュリティオブジェクトを使い分ける例として正しいものはどれですか。",opts:["個人にはユーザー、まとめて権限制御する単位にはグループを使う","常に全員を1つの共有アカウントにする","権限設定にユーザーもグループも不要である","物理的な会議室をセキュリティオブジェクトとして使う"],ans:0,exp:"ユーザーは個人、グループはまとめた権限管理に向いており、使い分けが重要です。"},
+  {id:"AB-30",q:"MFA、条件付きアクセス、リスクの高いサインインに関連する問題を確認したい場合、最も適切な考え方はどれですか。",opts:["サインイン関連のトラブルシュートツールを使い分ける","Excel のセル結合を確認する","Teams の背景画像を変更する","Outlook の閲覧ウィンドウを閉じる"],ans:0,exp:"AB-900 では、MFA や条件付きアクセス、risky sign-ins に関する確認手段を理解することが求められます。"},
+  {id:"AB-31",q:"Identity Secure Score を確認する主な目的として適切なものはどれですか。",opts:["ID セキュリティの改善状況や推奨策を把握するため","PC の温度を測るため","Word の余白を整えるため","Teams 絵文字の利用数を数えるため"],ans:0,exp:"Identity Secure Score は、ID セキュリティの状態や改善余地を把握するための指標です。"},
+  {id:"AB-32",q:"App registrations と Enterprise apps を理解する主な理由として適切なものはどれですか。",opts:["アプリと ID 基盤の接続・権限の考え方を押さえるため","PowerPoint のスライドマスターを設定するため","PDF にしおりを付けるため","物理LANを敷設するため"],ans:0,exp:"App registrations と Enterprise apps は、アプリ連携や権限管理の理解に関わる重要な概念です。"},
+  {id:"AB-33",q:"Microsoft Purview Information Protection の代表的な役割として適切なものはどれですか。",opts:["情報を分類・ラベル付けし、保護につなげる","PC の充電速度を上げる","Teams 会議の録画時間を延ばす","Web フォントを配布する"],ans:0,exp:"Information Protection は、情報の分類やラベル付けを通じて保護を行う考え方に関係します。"},
+  {id:"AB-34",q:"Microsoft Purview におけるデータ分類の理解として適切なものはどれですか。",opts:["情報の種類や機密性に応じて整理・識別すること","画像の解像度を下げること","ファンの回転数を制御すること","Teams 通知をオフにすること"],ans:0,exp:"データ分類は、情報の内容や機密性に応じて適切に識別・管理するための基本です。"},
+  {id:"AB-35",q:"Copilot がデータにアクセスする仕組みの理解として最も適切なものはどれですか。",opts:["Microsoft 365 上の既存のデータや権限モデルを前提に動く","常にインターネット上の全情報を無制限に読む","PC のローカルファイルだけを必ず優先する","物理サーバーの BIOS を直接読む"],ans:0,exp:"Copilot は Microsoft 365 内のデータや権限の仕組みを前提に動作することを理解する必要があります。"},
+  {id:"AB-36",q:"Copilot が Microsoft Graph や既存のアクセス許可を使うことの意味として適切なものはどれですか。",opts:["既存の権限や保護設定が応答内容にも影響する","誰でもすべてのデータを見られるようになる","ライセンス管理が不要になる","ネットワーク機器が自動交換される"],ans:0,exp:"Copilot の応答は、Microsoft Graph や既存の権限・保護設定の影響を受けます。"},
+  {id:"AB-37",q:"Responsible AI principles を理解する目的として最も適切なものはどれですか。",opts:["AI を安全かつ適切に運用する考え方を押さえるため","必ず AI にすべてを任せるため","アプリの色だけを統一するため","ライセンス費用をゼロにするため"],ans:0,exp:"責任ある AI の考え方は、安全性、公平性、説明可能性などを踏まえた運用に関わります。"},
+  {id:"AB-38",q:"Microsoft Purview Data Explorer の用途として最も適切なものはどれですか。",opts:["機密情報やデータの所在を把握する","PC のディスクを物理交換する","ブラウザーのテーマを変更する","Teams の会議時間を延長する"],ans:0,exp:"Data Explorer は、どこにどのようなデータがあるかを把握するために役立ちます。"},
+  {id:"AB-39",q:"Microsoft Purview DLP で『alerts』を確認する目的として適切なものはどれですか。",opts:["機密情報に関するポリシー違反や懸念動作に対応するため","PowerPoint の誤字を探すため","Teams の通話品質を測るため","PC のバッテリー残量を確認するため"],ans:0,exp:"DLP アラートは、機密情報の持ち出しや共有に関する懸念動作を把握するために使います。"},
+  {id:"AB-40",q:"Communication Compliance で確認する『policy violations』として適切なものはどれですか。",opts:["コミュニケーション上のポリシー違反","SharePoint の配色ルール違反","Excel の計算式エラー","Windows の壁紙設定ミス"],ans:0,exp:"Communication Compliance は、コミュニケーション内容に関するポリシー違反の検知に関わります。"},
+  {id:"AB-41",q:"Microsoft Purview activity explorer の用途として最も適切なものはどれですか。",opts:["ユーザーの関連アクティビティを確認する","PC の物理メモリを増設する","モニターの色温度を調整する","Power Apps の画面レイアウトを固定する"],ans:0,exp:"Activity explorer では、データやポリシーに関係するユーザー活動を確認できます。"},
+  {id:"AB-42",q:"DSPM for AI の理解として最も適切なものはどれですか。",opts:["AI 活動に関するリスクや管理状況を把握するための機能","Webサイトの画像最適化機能","Teams の雑音除去だけを行う機能","Power BI のグラフ自動配色機能"],ans:0,exp:"DSPM for AI は、AI 活動の可視化やリスク把握に関係する機能です。"},
+  {id:"AB-43",q:"SharePoint Advanced Management の restricted site access を理解する目的として適切なものはどれですか。",opts:["特定サイトへのアクセス制御をより厳格にするため","PC の起動を高速化するため","Teams の通知を増やすため","動画編集のレンダリングを高速化するため"],ans:0,exp:"restricted site access は、SharePoint の特定サイトに対するアクセスを厳格に制御する考え方です。"},
+  {id:"AB-44",q:"Copilot 機能の有効化・無効化を理解する意味として最も適切なものはどれですか。",opts:["組織の方針や利用段階に応じて機能を制御するため","必ず全機能を常時オンにするため","PC の色温度を一定にするため","ネットワーク配線を省くため"],ans:0,exp:"Copilot は機能ごとの利用方針や段階導入を考える必要があるため、オンオフの理解が重要です。"},
+  {id:"AB-45",q:"Researcher のユースケースとして最も適切なものはどれですか。",opts:["調査や情報整理を支援する場面","PC の部品交換","会議室の照明制御","SharePoint の物理サーバー設置"],ans:0,exp:"Researcher は、調査や情報収集・整理の支援に向く機能として理解するとよいです。"},
+  {id:"AB-46",q:"Analyst のユースケースとして最も適切なものはどれですか。",opts:["分析や考察を支援する場面","ノートPC の修理","プリンターのトナー交換","LAN ケーブルの圧着"],ans:0,exp:"Analyst は、データや情報の分析・考察を支援する用途として整理できます。"},
+  {id:"AB-47",q:"カスタムエージェントのユースケースとして最も適切なものはどれですか。",opts:["特定業務や部門に合わせた対話体験を用意する","必ず全社共通でまったく同じ会話だけを行う","Exchange メールボックスを物理保存する","Teams 会議室機器を設置する"],ans:0,exp:"カスタムエージェントは、特定業務や部門要件に合わせて対話体験を設計する用途に向きます。"},
+  {id:"AB-48",q:"Copilot ライセンスの割り当てに関する基本管理タスクとして適切なものはどれですか。",opts:["対象ユーザーへライセンスを割り当てる","PC のメモリを増設する","会議室の座席表を変更する","ブラウザーの履歴を削除する"],ans:0,exp:"管理者は Copilot を使う対象ユーザーへ適切にライセンスを割り当てます。"},
+  {id:"AB-49",q:"エージェントに対するユーザーアクセス設定や承認プロセスを理解する理由として最も適切なものはどれですか。",opts:["誰が使えるか、公開前に何を確認するかを管理するため","必ず承認なしで公開するため","PC の壁紙を配布するため","Teams のチャット背景を変更するため"],ans:0,exp:"エージェントは利用者範囲や公開前の承認フローを管理する観点が重要です。"},
+  {id:"AB-50",q:"Microsoft 365 管理センターや Power Platform 管理センターでエージェントを監視する主な目的として適切なものはどれですか。",opts:["利用状況、運用状況、ライフサイクルを把握するため","PC の音量を上げるため","SharePoint の色を変更するため","Outlook の署名を装飾するため"],ans:0,exp:"エージェント管理では、利用状況、運用インサイト、ライフサイクル把握が基本です。"}
+];
+
+/* STATE */
+let qs=[],ans=[],cur=0,sec=0,tint=null,eType='PL',eCount=20;
+
+function selT(el){
+  document.querySelectorAll('#tg .sel').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  eType=el.dataset.t;
+}
+function selC(el){
+  document.querySelectorAll('#cg .sel').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  eCount=parseInt(el.dataset.c);
+}
+function shuf(a){return [...a].sort(()=>Math.random()-.5);}
+
+function startExam(){
+  let pool=eType==='PL'?[...PL_Q]:eType==='AB'?[...AB_Q]:[...PL_Q,...AB_Q];
+  pool=shuf(pool);
+  qs=pool.slice(0,Math.min(eCount,pool.length));
+  ans=new Array(qs.length).fill(null);
+  cur=0;sec=0;
+  clearInterval(tint);
+  tint=setInterval(()=>{sec++;tick();},1000);
+  go('s-exam');
+  render();
+}
+function tick(){
+  let m=String(Math.floor(sec/60)).padStart(2,'0');
+  let s=String(sec%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+}
+function render(){
+  const q=qs[cur],n=qs.length;
+  document.getElementById('qid').textContent=q.id;
+  document.getElementById('qmeta').textContent=(cur+1)+' / '+n+' 問';
+  document.getElementById('prog').style.width=Math.round((cur/n)*100)+'%';
+  document.getElementById('qtxt').textContent=q.q;
+  const badge=document.getElementById('badge');
+  if(q.id.startsWith('PL')){badge.className='badge b-pl';badge.textContent='PL-900';}
+  else{badge.className='badge b-ab';badge.textContent='AB-900';}
+  const opts=document.getElementById('opts');
+  opts.innerHTML='';
+  ['A','B','C','D'].forEach((lbl,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.textContent=lbl+'. '+q.opts[i];
+    b.onclick=()=>pick(i);
+    opts.appendChild(b);
+  });
+  document.getElementById('exp').className='exp';
+  document.getElementById('exp').textContent='';
+  document.getElementById('bskip').style.display='';
+  document.getElementById('bnext').style.display='none';
+  document.getElementById('bfin').style.display='none';
+  if(ans[cur]!==null) restore();
+}
+function pick(i){
+  const q=qs[cur]; ans[cur]=i;
+  const bs=document.querySelectorAll('.opt');
+  bs.forEach(b=>b.disabled=true);
+  bs[q.ans].classList.add('ok');
+  if(i!==q.ans) bs[i].classList.add('ng');
+  const e=document.getElementById('exp');
+  e.textContent='解説：'+q.exp; e.className='exp show';
+  document.getElementById('bskip').style.display='none';
+  if(cur<qs.length-1) document.getElementById('bnext').style.display='';
+  else document.getElementById('bfin').style.display='';
+}
+function restore(){
+  const q=qs[cur],i=ans[cur];
+  const bs=document.querySelectorAll('.opt');
+  bs.forEach(b=>b.disabled=true);
+  bs[q.ans].classList.add('ok');
+  if(i!==-1&&i!==q.ans) bs[i].classList.add('ng');
+  const e=document.getElementById('exp');
+  e.textContent='解説：'+q.exp; e.className='exp show';
+  document.getElementById('bskip').style.display='none';
+  if(cur<qs.length-1) document.getElementById('bnext').style.display='';
+  else document.getElementById('bfin').style.display='';
+}
+function skipQ(){ans[cur]=-1;nextQ();}
+function nextQ(){cur++;if(cur<qs.length)render();else showResult();}
+function showResult(){
+  clearInterval(tint);
+  const ok=ans.filter((a,i)=>a===qs[i].ans).length;
+  const tot=qs.length;
+  const pct=Math.round((ok/tot)*100);
+  document.getElementById('sc').textContent=ok+'/'+tot;
+  document.getElementById('sp').textContent=pct+'%';
+  let m=String(Math.floor(sec/60)).padStart(2,'0');
+  let s=String(sec%60).padStart(2,'0');
+  document.getElementById('st').textContent=m+':'+s;
+  const chip=document.getElementById('rchip');
+  chip.className='chip '+(pct>=70?'pass':'fail');
+  chip.textContent=pct>=70?'合格ライン達成！（目安 70% 以上）':'もう一息！（目安 70% 以上）';
+  bld('all');
+  go('s-result');
+}
+function bld(f){
+  const l=document.getElementById('rvlist');
+  l.innerHTML='';
+  qs.forEach((q,i)=>{
+    const ok=ans[i]===q.ans;
+    if(f==='w'&&ok||f==='o'&&!ok)return;
+    const d=document.createElement('div');
+    d.className='rv-item '+(ok?'o':'w');
+    d.innerHTML='<div class="rv-id">'+q.id+'　'+(ok?'✓ 正解':'✗ 不正解')+'</div><div class="rv-q">'+q.q.slice(0,52)+'…</div>';
+    d.onclick=()=>{cur=i;go('s-exam');render();};
+    l.appendChild(d);
+  });
+}
+function filt(f,el){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  bld(f);
+}
+function retryW(){
+  const w=qs.filter((_,i)=>ans[i]!==qs[i].ans);
+  if(!w.length){alert('不正解の問題はありません！');return;}
+  qs=shuf(w);
+  ans=new Array(qs.length).fill(null);
+  cur=0;sec=0;
+  clearInterval(tint);
+  tint=setInterval(()=>{sec++;tick();},1000);
+  go('s-exam');render();
+}
+function goStart(){clearInterval(tint);go('s-start');}
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

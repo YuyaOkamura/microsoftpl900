@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Microsoft 模擬試験 PL-900 / AB-900</title>
+<title>Microsoft 模擬試験 PL-900 / AB-900 / PL-200 / PL-400</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
     --c-bg: #f5f4f0; --c-surface: #ffffff; --c-border: #e2e0d8;
     --c-text: #1a1a1a; --c-muted: #666660;
-    --c-pl: #0F4C81; --c-pl-light: #e8f0f8;
-    --c-ab: #0D6B4E; --c-ab-light: #e6f4f0;
-    --c-mix: #5C3D8F;
+    --c-pl9: #0F4C81; --c-pl9-light: #e8f0f8;
+    --c-ab9: #0D6B4E; --c-ab9-light: #e6f4f0;
+    --c-pl2: #B45309; --c-pl2-light: #fef3e2;
+    --c-pl4: #7C3AED; --c-pl4-light: #f0ecf8;
     --c-ok: #2E7D32; --c-ok-bg: #f0f7f0;
     --c-ng: #C62828; --c-ng-bg: #fdf0f0;
     --r: 8px; --rl: 12px;
@@ -30,33 +31,37 @@
   .field { margin-bottom: 16px; }
   .field label { display: block; font-size: 12px; color: var(--c-muted); margin-bottom: 6px; letter-spacing: .04em; }
   .field input { width: 100%; padding: 10px 12px; border: 1.5px solid var(--c-border); border-radius: var(--r); font-size: 14px; font-family: inherit; color: var(--c-text); background: var(--c-bg); outline: none; transition: border-color .15s; }
-  .field input:focus { border-color: var(--c-pl); background: #fff; }
+  .field input:focus { border-color: var(--c-pl9); background: #fff; }
   .login-btn { width: 100%; padding: 12px; background: var(--c-text); color: #fff; border: none; border-radius: var(--r); font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; margin-top: 8px; transition: opacity .15s; }
   .login-btn:hover { opacity: .85; }
   .login-err { font-size: 13px; color: var(--c-ng); text-align: center; margin-top: 12px; min-height: 20px; }
 
   /* START */
   .sec-lbl { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); margin-bottom: 10px; }
-  .card-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 24px; }
-  .sel { background: var(--c-surface); border: 1.5px solid var(--c-border); border-radius: var(--r); padding: 14px 12px; cursor: pointer; text-align: center; transition: border-color .15s; }
+  .card-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 24px; }
+  .sel { background: var(--c-surface); border: 1.5px solid var(--c-border); border-radius: var(--r); padding: 14px 12px; cursor: pointer; text-align: center; transition: border-color .15s, background .15s; }
   .sel:hover { border-color: #aaa; }
-  .sel.on.pl  { border-color: var(--c-pl);  background: var(--c-pl-light); }
-  .sel.on.ab  { border-color: var(--c-ab);  background: var(--c-ab-light); }
-  .sel.on.mix { border-color: var(--c-mix); background: #f0ecf8; }
-  .sel.on.n   { border-color: var(--c-pl);  background: #eef3f9; }
+  .sel.on.pl9 { border-color: var(--c-pl9); background: var(--c-pl9-light); }
+  .sel.on.ab9 { border-color: var(--c-ab9); background: var(--c-ab9-light); }
+  .sel.on.pl2 { border-color: var(--c-pl2); background: var(--c-pl2-light); }
+  .sel.on.pl4 { border-color: var(--c-pl4); background: var(--c-pl4-light); }
+  .sel.on.n   { border-color: var(--c-pl9); background: #eef3f9; }
   .sel-lbl { font-size: 11px; color: var(--c-muted); margin-bottom: 4px; }
   .sel-val { font-size: 15px; font-weight: 600; }
+  .sel-desc { font-size: 11px; color: var(--c-muted); margin-top: 2px; }
   .start-btn { width: 100%; padding: 14px; background: var(--c-text); color: #fff; border: none; border-radius: var(--r); font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; transition: opacity .15s; }
   .start-btn:hover { opacity: .85; }
 
   /* EXAM */
   .ex-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
   .badge { font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 4px 10px; border-radius: 99px; }
-  .b-pl { background: var(--c-pl-light); color: var(--c-pl); }
-  .b-ab { background: var(--c-ab-light); color: var(--c-ab); }
+  .b-pl9 { background: var(--c-pl9-light); color: var(--c-pl9); }
+  .b-ab9 { background: var(--c-ab9-light); color: var(--c-ab9); }
+  .b-pl2 { background: var(--c-pl2-light); color: var(--c-pl2); }
+  .b-pl4 { background: var(--c-pl4-light); color: var(--c-pl4); }
   .timer { font-size: 13px; color: var(--c-muted); font-variant-numeric: tabular-nums; }
   .prog-bg { height: 3px; background: var(--c-border); border-radius: 99px; margin-bottom: 20px; overflow: hidden; }
-  .prog-fill { height: 100%; background: var(--c-pl); border-radius: 99px; transition: width .4s; }
+  .prog-fill { height: 100%; background: var(--c-pl9); border-radius: 99px; transition: width .4s; }
   .q-meta { font-size: 12px; color: var(--c-muted); margin-bottom: 10px; }
   .q-text { font-size: 16px; font-weight: 600; margin-bottom: 18px; line-height: 1.65; }
   .opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
@@ -97,7 +102,8 @@
   .ra .btn { flex: 1; text-align: center; }
 
   @media(max-width:500px){
-    .card-grid,.stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .stat-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
   }
 </style>
 </head>
@@ -105,7 +111,7 @@
 <div class="wrap">
   <div class="hd">
     <div class="hd-title">Microsoft 認定資格 模擬試験</div>
-    <div class="hd-sub">PL-900 / AB-900 対策問題集</div>
+    <div class="hd-sub">PL-900 / AB-900 / PL-200 / PL-400 対策問題集</div>
   </div>
 
   <!-- LOGIN -->
@@ -129,15 +135,15 @@
   <div id="s-start" class="screen">
     <div class="sec-lbl">試験を選択</div>
     <div class="card-grid" id="tg">
-      <div class="sel on pl" data-t="PL" onclick="selT(this)"><div class="sel-lbl">試験</div><div class="sel-val">PL-900</div></div>
-      <div class="sel ab"    data-t="AB" onclick="selT(this)"><div class="sel-lbl">試験</div><div class="sel-val">AB-900</div></div>
-      <div class="sel mix"   data-t="MX" onclick="selT(this)"><div class="sel-lbl">試験</div><div class="sel-val">両方混合</div></div>
+      <div class="sel on pl9" data-t="PL9" onclick="selT(this)"><div class="sel-lbl">試験</div><div class="sel-val">PL-900</div><div class="sel-desc">Power Platform 基礎</div></div>
+      <div class="sel ab9"    data-t="AB9" onclick="selT(this)"><div class="sel-lbl">試験</div><div class="sel-val">AB-900</div><div class="sel-desc">M365 管理基礎</div></div>
+      <div class="sel pl2"    data-t="PL2" onclick="selT(this)"><div class="sel-lbl">試験</div><div class="sel-val">PL-200</div><div class="sel-desc">Power Platform 機能コンサル</div></div>
+      <div class="sel pl4"    data-t="PL4" onclick="selT(this)"><div class="sel-lbl">試験</div><div class="sel-val">PL-400</div><div class="sel-desc">Power Platform 開発者</div></div>
     </div>
-    <div class="sec-lbl">問題数を選択</div>
+    <div class="sec-lbl">出題モードを選択</div>
     <div class="card-grid" id="cg">
-      <div class="sel on n" data-c="20" onclick="selC(this)"><div class="sel-lbl">問題数</div><div class="sel-val">20問</div></div>
-      <div class="sel n"    data-c="50" onclick="selC(this)"><div class="sel-lbl">問題数</div><div class="sel-val">50問</div></div>
-      <div class="sel n"    data-c="10" onclick="selC(this)"><div class="sel-lbl">問題数</div><div class="sel-val">ランダム10問</div></div>
+      <div class="sel on n" data-c="50" onclick="selC(this)"><div class="sel-lbl">モード</div><div class="sel-val">全50問</div><div class="sel-desc">順番通り出題</div></div>
+      <div class="sel n"    data-c="20" onclick="selC(this)"><div class="sel-lbl">モード</div><div class="sel-val">ランダム20問</div><div class="sel-desc">ランダム抽出</div></div>
     </div>
     <button class="start-btn" onclick="startExam()">試験を開始する →</button>
   </div>
@@ -206,114 +212,234 @@ function login(){
   }
 }
 
-/* DATA */
-const PL_Q=[
-  {id:"PL-01",q:"Microsoft Power Platform の主な価値として最も適切なものはどれですか。",opts:["高度な3Dモデリングを行うこと","ローコード/ノーコードで業務ソリューションを構築できること","OSを仮想化すること","ネットワーク機器を物理的に管理すること"],ans:1,exp:"Power Platform の中核価値は、ローコード/ノーコードでアプリ作成、業務自動化、データ活用、Web公開などを実現できる点です。"},
-  {id:"PL-02",q:"Power Platform におけるコネクタの価値として最も適切なものはどれですか。",opts:["端末のバッテリー寿命を延ばす","外部サービスやデータを統合する","ネットワーク帯域を物理的に増やす","Power Apps を C++ に変換する"],ans:1,exp:"コネクタは、Microsoft 製品や外部サービスと接続し、データ連携や業務自動化を実現するための基本要素です。"},
-  {id:"PL-03",q:"Microsoft Dataverse の説明として最も適切なものはどれですか。",opts:["単なるファイル共有フォルダー","Power Platform 用の構造化データ基盤","画像編集専用ツール","Teams 会議専用機能"],ans:1,exp:"Dataverse は、テーブル、列、リレーションシップ、ビジネスロジックなどを用いて業務データを構造化して扱うための基盤です。"},
-  {id:"PL-04",q:"Dataverse の構成要素の組み合わせとして正しいものはどれですか。",opts:["テーブル、列、リレーションシップ","スライド、マクロ、ブックマーク","VLAN、ルーター、スイッチ","ピクセル、レイヤー、ブラシ"],ans:0,exp:"Dataverse の基本概念として、テーブル、列、リレーションシップは必須の理解ポイントです。"},
-  {id:"PL-05",q:"Power Platform の『環境』の主な目的として最も適切なものはどれですか。",opts:["PC の CPU 温度を管理する","アプリやデータを用途・部門・開発段階ごとに分離して管理する","会議室予約を自動化する","メール本文を暗号化する"],ans:1,exp:"環境は、開発・検証・本番や部門単位などでソリューションを分けて管理するための単位です。"},
-  {id:"PL-06",q:"Power Platform の管理とガバナンスに含まれる説明として適切なものはどれですか。",opts:["セキュリティモデルや管理センターを理解する","Illustrator のレイヤー構造を理解する","物理サーバーのラック配置を理解する","プリンターの給紙設定だけを理解する"],ans:0,exp:"学習範囲には、セキュリティモデル、環境、各種管理センター、データプライバシーとアクセシビリティが含まれます。"},
-  {id:"PL-07",q:"現場担当者が自由度高く画面レイアウトを設計したい場合、最も適した Power Apps はどれですか。",opts:["モデル駆動型アプリ","キャンバスアプリ","Power Pages","Power BI"],ans:1,exp:"キャンバスアプリはレイアウト自由度が高く、利用シーンに合わせて画面を細かく設計できます。"},
-  {id:"PL-08",q:"Dataverse のテーブルを中心に業務アプリを素早く構成したい場合、最も適したものはどれですか。",opts:["キャンバスアプリ","モデル駆動型アプリ","SharePoint ページ","Outlook 予定表"],ans:1,exp:"モデル駆動型アプリは Dataverse のデータ構造を基盤としてフォームやビューを中心に構築します。"},
-  {id:"PL-09",q:"キャンバスアプリでレスポンシブなページを作る際に役立つものはどれですか。",opts:["コンテナー","配布リスト","保持ポリシー","条件付きアクセス"],ans:0,exp:"コンテナーを使うと、画面サイズに応じて要素を並べ替えたり伸縮させたりしやすくなります。"},
-  {id:"PL-10",q:"作成したキャンバスアプリを他のユーザーに利用させるための基本操作として適切なものはどれですか。",opts:["アプリを共有する","PC を再起動する","Teams をアンインストールする","ルーターを交換する"],ans:0,exp:"作成したキャンバスアプリは共有設定により、他のユーザーやグループへ利用権限を付与できます。"},
-  {id:"PL-11",q:"請求書の承認処理など、クラウド上の SaaS 同士を連携して自動化したい場合に最も適したものはどれですか。",opts:["デスクトップフロー","クラウドフロー","Power Pages","SharePoint 列書式設定"],ans:1,exp:"承認、Outlook、Teams、SharePoint などのクラウドサービス連携にはクラウドフローが向いています。"},
-  {id:"PL-12",q:"毎朝9時に定期実行するフローを作りたい場合、最も適切なトリガーはどれですか。",opts:["インスタント","自動化","スケジュール","手動アップロード"],ans:2,exp:"定時実行のフローは、スケジュールトリガーを使って起動します。"},
-  {id:"PL-13",q:"Power Automate のクラウドフローで、コネクタのトリガーとアクションは何のために使われますか。",opts:["画面デザインだけを変更するため","処理の開始条件と実行処理を定義するため","CPU クロックを変更するため","ライセンス費用を自動値引きするため"],ans:1,exp:"トリガーは開始条件、アクションはその後に実行する処理を表します。"},
-  {id:"PL-14",q:"Power Automate の『プロセスマイニング』の主な目的として最も適切なものはどれですか。",opts:["手作業の業務プロセスを分析し、改善点を見つける","Web サイトの色を自動で変更する","モバイル端末を物理的に修理する","Teams 会議を録音する"],ans:0,exp:"プロセスマイニングは、実際の業務手順を可視化してボトルネックや改善余地を見つけるための考え方です。"},
-  {id:"PL-15",q:"作成したクラウドフローが想定どおり動くか確認したい場合、適切な行為はどれですか。",opts:["フローをテストし、実行結果を監視する","ルーターを初期化する","Word のフォントを変更する","Exchange の配布リストを削除する"],ans:0,exp:"Power Automate では、作成後にテスト・実行履歴確認・監視を行うことが基本です。"},
-  {id:"PL-16",q:"顧客向けセルフサービスサイトを構築したい場合、最も適したサービスはどれですか。",opts:["Power Pages","Power BI","Exchange Online","Microsoft Defender XDR"],ans:0,exp:"Power Pages は、外部向けサイトやセルフサービスポータルの構築に適しています。"},
-  {id:"PL-17",q:"Power Pages の学習項目に含まれるものはどれですか。",opts:["セキュリティの概念","VLAN 設計","BIOS 更新","GPU ドライバー管理"],ans:0,exp:"Power Pages 領域では、ユースケース、作成方法、セキュリティ概念などが含まれます。"},
-  {id:"PL-18",q:"Copilot を使って Power Pages サイトを作成・変更する機能は、どの試験領域に含まれますか。",opts:["Power Pages の機能","Exchange Online の移行","ネットワーク設計","Excel ピボットテーブル"],ans:0,exp:"Power Pages では、Copilot を利用したサイト作成や変更の考え方も学習対象です。"},
-  {id:"PL-19",q:"Power FX の説明として最も適切なものはどれですか。",opts:["Power Platform における低コードの数式言語","画像圧縮専用エンジン","Teams 会議の録画形式","SQL Server のバックアップ方式"],ans:0,exp:"Power FX は、Power Platform の各種アプリで使われる低コード向けの数式言語です。"},
-  {id:"PL-20",q:"会話型のエージェントや Copilot 体験の構築価値を理解するうえで、学習ガイドに含まれているものはどれですか。",opts:["Copilot Studio","Hyper-V Manager","Active Directory の物理構築","Azure 仮想マシンのサイズ変更"],ans:0,exp:"PL-900 では、Copilot と生成 AI の価値に加えて Copilot Studio の価値も範囲に含まれます。"},
-  {id:"PL-21",q:"Power Platform と Microsoft 365 サービスの連携価値として最も適切なものはどれですか。",opts:["Teams や Outlook と組み合わせて業務体験を拡張できる","必ずオンプレミス専用になる","Power Platform だけでは認証できなくなる","SharePoint を使えなくする"],ans:0,exp:"Power Platform は Microsoft 365 と組み合わせることで、通知、承認、共同作業などの業務体験を拡張できます。"},
-  {id:"PL-22",q:"Dataverse と従来型データベースの違いとして適切なものはどれですか。",opts:["Dataverse には業務アプリ向けのセキュリティやビジネスロジックの仕組みがある","Dataverse は画像しか保存できない","Dataverse はネットワーク機器の設定専用である","従来型データベースでは表を作れない"],ans:0,exp:"Dataverse は業務アプリ向けに、セキュリティ、リレーション、ビジネスロジックなどを統合して扱いやすい点が特徴です。"},
-  {id:"PL-23",q:"Dataverse のビジネスロジックの例として適切なものはどれですか。",opts:["ビジネスルールや計算列などで業務条件を実装する","Wi-Fi の電波強度を調整する","PC のファン回転数を上げる","PowerPoint のアニメーションを設定する"],ans:0,exp:"Dataverse では、ビジネスルールや計算列などを使ってデータに対する業務ルールを表現できます。"},
-  {id:"PL-24",q:"Dataverse のデータを外部から取り込む・外部へ出す観点で適切な説明はどれですか。",opts:["インポートとエクスポートの選択肢が用意されている","データの入出力は一切できない","Excel との連携だけが禁止されている","常に手入力しか使えない"],ans:0,exp:"学習範囲には、Dataverse のインポートやエクスポートの選択肢を理解することが含まれています。"},
-  {id:"PL-25",q:"Power Platform の管理センターやポータルを理解する目的として最も適切なものはどれですか。",opts:["管理対象や操作場所を適切に見分けるため","スマートフォンの画面サイズを拡大するため","PowerPoint の図形を自動整列するため","ローカルプリンターを共有するため"],ans:0,exp:"Power Platform では、用途ごとに管理センターやポータルが異なるため、何をどこで管理するかの理解が重要です。"},
-  {id:"PL-26",q:"Power Platform がサポートするデータプライバシーとアクセシビリティに関する理解として適切なものはどれですか。",opts:["業務アプリでもプライバシーやアクセシビリティを考慮する必要がある","アクセシビリティは印刷物にしか関係しない","データプライバシーはネットワーク機器だけの話である","Power Platform では一切考慮しなくてよい"],ans:0,exp:"管理とガバナンスの観点では、データプライバシーとアクセシビリティを含めて理解することが求められます。"},
-  {id:"PL-27",q:"キャンバスアプリでよく使う『コントロール』の説明として適切なものはどれですか。",opts:["ボタンやテキスト入力など、画面を構成する部品","ライセンスの契約書のこと","物理キーボードの配列のこと","Azure リージョンのこと"],ans:0,exp:"コントロールは、ボタン、ラベル、入力欄などの画面部品を指します。"},
-  {id:"PL-28",q:"キャンバスアプリでデータソースに接続する方法として適切なものはどれですか。",opts:["コネクタを使って接続する","画像ファイルを埋め込むだけで接続できる","PC の再起動だけで接続できる","常に SQL 文を手書きする必要がある"],ans:0,exp:"キャンバスアプリでは、各種コネクタを通じて SharePoint、Dataverse、Outlook などのデータソースに接続します。"},
-  {id:"PL-29",q:"キャンバスアプリにおける Copilot controls の理解として適切なものはどれですか。",opts:["Copilot を使った操作体験を組み込むための要素である","画像の解像度だけを上げる機能である","PC の起動時間を短くする機能である","Teams 会議の背景だけを変更する機能である"],ans:0,exp:"学習範囲には、Copilot controls の機能や使いどころを理解することが含まれます。"},
-  {id:"PL-30",q:"モデル駆動型アプリの機能として最も関係が深いものはどれですか。",opts:["フォームやビューを中心としたデータ操作","自由なピクセル単位のUIレイアウトのみ","動画編集のタイムライン","物理機器の遠隔操作"],ans:0,exp:"モデル駆動型アプリは、Dataverse 上のデータをフォームやビューで扱う業務アプリに向いています。"},
-  {id:"PL-31",q:"Power Automate のデスクトップフローに向くユースケースはどれですか。",opts:["ローカルアプリの操作を自動化したい場合","Power Pages サイトを公開したい場合","Dataverse の列を設計したい場合","Teams 会議の背景を変えたい場合"],ans:0,exp:"デスクトップフローは、PC 上のアプリケーションや繰り返し手作業の自動化に向いています。"},
-  {id:"PL-32",q:"Power Automate のクラウドフローテンプレートの利点として適切なものはどれですか。",opts:["ゼロから作らずに代表的な自動化を素早く始められる","必ず自社要件に100%一致する","ネットワーク機器を初期化できる","ライセンス契約を自動締結できる"],ans:0,exp:"テンプレートを使うと、よくある自動化シナリオを短時間で作り始められます。"},
-  {id:"PL-33",q:"Power Automate の承認機能のユースケースとして最も適切なものはどれですか。",opts:["申請書や依頼の承認フローを回す","PC の故障部品を交換する","画像の色味を補正する","Teams チャネル名をランダム生成する"],ans:0,exp:"承認フローは、申請やレビューなど、承認者が判断する業務プロセスの自動化に向いています。"},
-  {id:"PL-34",q:"Power Automate に含まれるアプリや機能として適切なものはどれですか。",opts:["Power Automate for Desktop やモバイルアプリ、maker portal","Word の差し込み印刷だけ","Visual Studio の拡張機能だけ","Windows のタスクマネージャーだけ"],ans:0,exp:"学習範囲には、Power Automate for Desktop、モバイル、maker portal などが含まれます。"},
-  {id:"PL-35",q:"『ボタンを押したら開始する』タイプのフローとして最も適切なものはどれですか。",opts:["インスタントクラウドフロー","スケジュールクラウドフロー","デスクトップフロー","Power Pages テンプレート"],ans:0,exp:"ユーザー操作をきっかけに起動するフローは、インスタントフローが基本です。"},
-  {id:"PL-36",q:"作成したクラウドフローをチームで使えるようにしたい場合、基本操作として適切なものはどれですか。",opts:["フローを共有する","PC の壁紙を統一する","ブラウザーの拡張機能を削除する","会議室のモニターを交換する"],ans:0,exp:"クラウドフローも共有設定によって、他のユーザーやチームに利用させることができます。"},
-  {id:"PL-37",q:"Power Pages でサイトを作る方法として学習対象に含まれるものはどれですか。",opts:["サイト作成の複数の方法を理解すること","必ず HTML を手書きすること","Excel からしか作成できないこと","印刷設定だけを変更すること"],ans:0,exp:"Power Pages では、用途に応じた複数の作成方法を理解することが求められます。"},
-  {id:"PL-38",q:"Power Pages でページを変更したりコンポーネントを追加したりする目的として適切なものはどれですか。",opts:["サイトの内容や体験を用途に合わせて調整するため","PC の CPU 使用率を下げるため","Azure サブスクリプションを解約するため","物理スイッチの設定を変えるため"],ans:0,exp:"Power Pages では、ページ変更やコンポーネント構成により、必要な情報や操作体験を整えます。"},
-  {id:"PL-39",q:"Power Pages の代表的なユースケースとして最も適切なものはどれですか。",opts:["外部ユーザー向けの問い合わせ・申請・セルフサービスサイト","社内PCの BIOS 更新","動画編集ワークステーションの構築","メールサーバーの物理移設"],ans:0,exp:"Power Pages は、外部ユーザーに向けた申請・問い合わせ・情報提供サイトに向いています。"},
-  {id:"PL-40",q:"Power Pages と Power Apps の違いとして最も適切なものはどれですか。",opts:["Power Pages は主にWebサイト、Power Apps は主に業務アプリに向く","両者は完全に同じ製品である","Power Pages はデータを扱えない","Power Apps は共有できない"],ans:0,exp:"Power Pages は外部向けWeb体験、Power Apps は業務アプリ体験という使い分けが基本です。"},
-  {id:"PL-41",q:"Power FX の使いどころとして最も適切なものはどれですか。",opts:["アプリ内の計算や表示条件を表現する","物理ネットワーク構成を設計する","Windows カーネルを更新する","Web サーバーを増設する"],ans:0,exp:"Power FX は、条件分岐や計算などを低コードで記述する際に使います。"},
-  {id:"PL-42",q:"Power Platform における Copilot や生成 AI の価値として適切なものはどれですか。",opts:["作成や変更の補助によって業務アプリ開発の生産性を高める","常に人の確認なしで意思決定を確定する","ネットワーク帯域を物理的に増やす","ライセンスを自動で無料化する"],ans:0,exp:"Copilot や生成 AI は、作成、要約、変更提案などを支援し、生産性向上に寄与します。"},
-  {id:"PL-43",q:"Power Platform の複数サービスを組み合わせる代表例として適切なものはどれですか。",opts:["Power Apps で入力し、Dataverse に保存し、Power Automate で通知する","Power Pages で CPU を交換する","Power BI でネットワークケーブルを接続する","Dataverse で液晶モニターを修理する"],ans:0,exp:"Power Platform は各サービスを組み合わせて、入力・保存・自動化・公開まで一連の業務体験を作れます。"},
-  {id:"PL-44",q:"会話を通じて Dataverse のテーブルや列を作成・変更する話題が含まれるのは、どの領域ですか。",opts:["Dataverse の管理","Exchange Online の移行","PowerPoint の共同編集","Teams 会議の録画"],ans:0,exp:"現行の学習ガイドには、会話を通じたテーブルや列の作成・変更も含まれています。"},
-  {id:"PL-45",q:"Dataverse のデータを Excel などとやり取りする理解として適切なものはどれですか。",opts:["入出力の方法を理解することが重要である","Dataverse は外部ファイルと一切連携できない","常に画像形式でしか出力できない","PDF にしか出力できない"],ans:0,exp:"試験では、Dataverse データのインポート・エクスポートの考え方を理解しているかが問われます。"},
-  {id:"PL-46",q:"Power Platform のセキュリティモデルを理解する目的として最も適切なものはどれですか。",opts:["誰が何にアクセスできるかを適切に制御するため","PC の電源設定を自動変更するため","写真の解像度を調整するため","Teams の通知音を変更するため"],ans:0,exp:"セキュリティモデルは、ユーザーやロールごとのアクセス制御を考えるうえで重要です。"},
-  {id:"PL-47",q:"開発・検証・本番で環境を分ける理由として最も適切なものはどれですか。",opts:["変更の影響を管理しやすくするため","常にライセンス費用がゼロになるため","ネットワーク遅延を完全になくすため","PC の発熱を抑えるため"],ans:0,exp:"環境を分けることで、開発中の変更が本番へ不用意に影響することを防ぎやすくなります。"},
-  {id:"PL-48",q:"『画面自由度を優先する』か『データ構造中心で構築する』かでアプリ種別を選ぶ場合、正しい組み合わせはどれですか。",opts:["前者はキャンバスアプリ、後者はモデル駆動型アプリ","前者は Power Pages、後者は Excel","前者は Teams、後者は Outlook","前者は SharePoint、後者は Word"],ans:0,exp:"自由な画面設計ならキャンバスアプリ、Dataverse 中心ならモデル駆動型アプリが基本です。"},
-  {id:"PL-49",q:"Power Automate の文書自動化のユースケースとして最も適切なものはどれですか。",opts:["フォーム入力や承認結果に応じて文書処理を進める","GPU ドライバーを更新する","動画のフレーム補間を行う","無線LANのチャネルを変更する"],ans:0,exp:"Power Automate は、Forms や承認などと連携して文書処理を自動化するシナリオに向きます。"},
-  {id:"PL-50",q:"Copilot Studio の主な価値として最も適切なものはどれですか。",opts:["会話型エージェントや Copilot 体験を構築・拡張できる","Windows のレジストリを編集する","物理サーバーを増設する","Excel のセル幅だけを統一する"],ans:0,exp:"Copilot Studio は、会話型エージェントの構築や拡張を行うための基盤として理解するとよいです。"}
-];
-const AB_Q=[
-  {id:"AB-01",q:"組織のドメイン名や全体設定を確認・構成する中心的な管理画面はどれですか。",opts:["Microsoft 365 管理センター","Power BI サービス","Windows レジストリエディター","Visual Studio Code"],ans:0,exp:"Microsoft 365 管理センターは、ドメイン名や組織設定などの全体管理に使います。"},
-  {id:"AB-02",q:"メールボックスや配布リストの管理に最も適したものはどれですか。",opts:["Exchange Online 管理センター","SharePoint 管理センター","Teams 会議画面","Power Pages デザインスタジオ"],ans:0,exp:"メールボックスや配布リストは、Exchange Online 管理センターで扱う代表的な対象です。"},
-  {id:"AB-03",q:"SharePoint のサイト、ライブラリ、フォルダーの構成に最も関係するものはどれですか。",opts:["SharePoint 管理機能","Defender for Endpoint","Outlook カレンダー","Copilot Analytics だけ"],ans:0,exp:"SharePoint 管理では、サイト、ライブラリ、フォルダーとその権限設計を理解することが重要です。"},
-  {id:"AB-04",q:"チーム、チャネル、ポリシーの管理に最も関係する管理センターはどれですか。",opts:["Teams 管理センター","Exchange 管理センター","Purview ポータル","Certiport"],ans:0,exp:"Teams 管理センターでは、チーム、チャネル、ポリシーなどを管理します。"},
-  {id:"AB-05",q:"ゼロトラストの考え方に最も近いものはどれですか。",opts:["社内ネットワークは常に無条件で信頼する","明示的に検証し、最小権限でアクセスさせる","MFA を使わない","監査ログは不要"],ans:1,exp:"ゼロトラストでは、常に検証し、必要最小限の権限を与えることが基本です。"},
-  {id:"AB-06",q:"『認証』と最も関係が深いものはどれですか。",opts:["その人が誰であるかを確認すること","ファイルの色を変更すること","印刷設定を保存すること","アプリの画面レイアウトを調整すること"],ans:0,exp:"認証は、アクセスしてきた相手が誰であるかを確認する行為です。"},
-  {id:"AB-07",q:"条件付きアクセスの主な役割として最も適切なものはどれですか。",opts:["ユーザーや条件に応じてアクセス制御を適用する","Teams 会議の背景画像を変更する","Web パーツの色を変える","電源管理を最適化する"],ans:0,exp:"条件付きアクセスは、ユーザー、場所、デバイス状態などに応じてアクセス制御をかける仕組みです。"},
-  {id:"AB-08",q:"SSO（シングルサインオン）の主な利点として適切なものはどれですか。",opts:["1回の認証で複数のアプリにアクセスしやすくする","ライセンス費用を半額にする","PC を自動修理する","SharePoint サイトを自動生成する"],ans:0,exp:"SSO により、ユーザーは一度の認証で複数のサービスへアクセスしやすくなります。"},
-  {id:"AB-09",q:"Privileged Identity Management（PIM）の主な目的として最も適切なものはどれですか。",opts:["特権ロールの管理を強化する","社員の勤怠を記録する","Web サイトを公開する","メール署名を統一する"],ans:0,exp:"PIM は特権ロールを必要時だけ付与するなど、管理者権限の管理強化に役立ちます。"},
-  {id:"AB-10",q:"ユーザーと管理者のアクティビティを確認したい場合、何を確認するのが適切ですか。",opts:["監査ログ","壁紙設定","ブラウザー履歴だけ","PowerPoint の発表者ツール"],ans:0,exp:"監査ログを使うと、ユーザーや管理者の操作履歴を確認できます。"},
-  {id:"AB-11",q:"機密情報の外部送信を防ぐ代表的な Microsoft Purview 機能はどれですか。",opts:["DLP","Viva Engage","Bookings","Whiteboard"],ans:0,exp:"DLP は、機密情報の漏えい防止に関する代表的な Purview 機能です。"},
-  {id:"AB-12",q:"文書やメールに対して機密度に応じた保護を適用したい場合、最も関係が深いものはどれですか。",opts:["秘密度ラベル","Teams ステッカー","To Do リスト","Forms テーマ"],ans:0,exp:"秘密度ラベルは、文書やメールに機密度に応じた分類と保護を適用するために使います。"},
-  {id:"AB-13",q:"一定期間の保管や削除ルールに関わる概念として最も適切なものはどれですか。",opts:["リテンション","リボンUI","コンテナー","自動応答"],ans:0,exp:"リテンションは、情報をどのくらい保持し、いつ削除するかというルールの考え方です。"},
-  {id:"AB-14",q:"コンプライアンスリスクと推奨事項を把握するために使う代表的な機能はどれですか。",opts:["Compliance Manager","Paint","Snipping Tool","Windows Update"],ans:0,exp:"Compliance Manager は、コンプライアンス上のリスクや改善推奨を把握するために使います。"},
-  {id:"AB-15",q:"内部不正や内部リスクの兆候を把握する用途に最も関係するものはどれですか。",opts:["Insider Risk Management","Power Query","SharePoint ビュー書式設定","Excel 条件付き書式"],ans:0,exp:"Insider Risk Management は、内部リスクの兆候を見つけて調査するための機能です。"},
-  {id:"AB-16",q:"メールやファイルを横断的に検索し、調査や法務対応に役立てる機能として最も適切なものはどれですか。",opts:["eDiscovery のコンテンツ検索","Excel の置換","Teams の背景設定","Outlook のテーマ変更"],ans:0,exp:"eDiscovery のコンテンツ検索は、メールやファイルを横断的に検索する用途に使われます。"},
-  {id:"AB-17",q:"SharePoint で過剰共有を把握するために学習対象として含まれるものはどれですか。",opts:["データアクセスガバナンスレポート","Excel のピボットグラフ","Word の校閲履歴","Teams の絵文字パック"],ans:0,exp:"AB-900 では、SharePoint の過剰共有を確認するためのレポート活用も学習対象です。"},
-  {id:"AB-18",q:"Copilot とカスタムエージェントの関係について適切な説明はどれですか。",opts:["Copilot の組み込み機能と、用途に応じたカスタムエージェントは区別して理解する","両者は完全に同義である","カスタムエージェントは Exchange の別名である","Copilot は SharePoint サイト名のこと"],ans:0,exp:"AB-900 では、標準の Copilot 機能とカスタムエージェントを使い分けて理解することが重要です。"},
-  {id:"AB-19",q:"Copilot のライセンスに関する理解として適切なものはどれですか。",opts:["月間ライセンスモデルと従量課金制を比較して理解する","必ず永久無料である","物理サーバー購入が必須である","Teams を削除しないと使えない"],ans:0,exp:"Copilot には月間ライセンスモデルと従量課金の考え方があり、用途に応じて把握する必要があります。"},
-  {id:"AB-20",q:"Copilot やエージェントの導入状況や利用状況の把握に関して適切なものはどれですか。",opts:["Copilot Analytics や管理センターで監視できる","監視機能は学習範囲外である","紙の申請書でしか確認できない","利用状況は一切確認できない"],ans:0,exp:"Copilot Analytics や管理センターを使うと、導入状況や利用状況を把握できます。"},
-  {id:"AB-21",q:"ユーザーやグループに割り当てるライセンスの種類が重要な理由として最も適切なものはどれですか。",opts:["利用できる Microsoft 365 機能が変わるため","画面の明るさが変わるため","PC の重量が変わるため","ネットワーク配線が不要になるため"],ans:0,exp:"ライセンス種別によって、利用できる Microsoft 365 機能やサービス範囲が変わります。"},
-  {id:"AB-22",q:"組織のドメイン名や org settings を確認する場所として最も適切なものはどれですか。",opts:["Microsoft 365 管理センター","Power Automate maker portal","Power Pages デザインスタジオ","Teams 会議の参加画面"],ans:0,exp:"ドメインや組織設定は Microsoft 365 管理センターで確認・構成する代表項目です。"},
-  {id:"AB-23",q:"SharePoint サイトで適切なロールや権限を考える主な目的はどれですか。",opts:["必要な人に必要な範囲だけアクセスさせるため","ページの背景色を変えるため","動画の圧縮率を変えるため","PC のファンを静音化するため"],ans:0,exp:"SharePoint では、サイト権限を適切に設計することで情報共有と保護の両立を図ります。"},
-  {id:"AB-24",q:"Teams 管理センターで扱う代表的な対象として正しいものはどれですか。",opts:["チーム、チャネル、ポリシー","メールボックス、配布リスト、トランスポートルール","機密度ラベル、DLP ポリシー、eDiscovery ケース","Power Apps の画面コントロール"],ans:0,exp:"Teams 管理センターでは、チーム、チャネル、通話・会議関連ポリシーなどを扱います。"},
-  {id:"AB-25",q:"『認可』の説明として最も適切なものはどれですか。",opts:["認証された相手に何を許可するかを決めること","誰であるかを確認することだけ","物理サーバーを増設すること","PDF を印刷すること"],ans:0,exp:"認可は、認証されたユーザーにどのリソースへのアクセスを許可するかを決めることです。"},
-  {id:"AB-26",q:"Microsoft 365 のセキュリティ原則で『threat protection and intelligence』を理解する目的として適切なものはどれですか。",opts:["脅威を検知・把握し、対策につなげるため","PowerPoint のデザインテンプレートを選ぶため","SharePoint の配色を決めるため","Teams 会議の背景画像を変更するため"],ans:0,exp:"脅威保護とインテリジェンスは、攻撃や不審な活動を把握し対応するための考え方です。"},
-  {id:"AB-27",q:"Microsoft Defender XDR の理解として最も適切なものはどれですか。",opts:["複数領域の脅威情報を横断的に扱うセキュリティ機能群","WebサイトのHTML編集ツール","ファイル圧縮専用ソフト","メール署名を統一するツール"],ans:0,exp:"Defender XDR は、複数のセキュリティシグナルを横断して脅威を把握するための機能群です。"},
-  {id:"AB-28",q:"Microsoft Entra の機能として最も関係が深いものはどれですか。",opts:["ID とアクセスの管理","Power Pages サイトの配色調整","Teams 会議の録画編集","Excel マクロの作成"],ans:0,exp:"Microsoft Entra は、ID 管理やアクセス制御の中核となるサービスです。"},
-  {id:"AB-29",q:"組織で適切なセキュリティオブジェクトを使い分ける例として正しいものはどれですか。",opts:["個人にはユーザー、まとめて権限制御する単位にはグループを使う","常に全員を1つの共有アカウントにする","権限設定にユーザーもグループも不要である","物理的な会議室をセキュリティオブジェクトとして使う"],ans:0,exp:"ユーザーは個人、グループはまとめた権限管理に向いており、使い分けが重要です。"},
-  {id:"AB-30",q:"MFA、条件付きアクセス、リスクの高いサインインに関連する問題を確認したい場合、最も適切な考え方はどれですか。",opts:["サインイン関連のトラブルシュートツールを使い分ける","Excel のセル結合を確認する","Teams の背景画像を変更する","Outlook の閲覧ウィンドウを閉じる"],ans:0,exp:"AB-900 では、MFA や条件付きアクセス、risky sign-ins に関する確認手段を理解することが求められます。"},
-  {id:"AB-31",q:"Identity Secure Score を確認する主な目的として適切なものはどれですか。",opts:["ID セキュリティの改善状況や推奨策を把握するため","PC の温度を測るため","Word の余白を整えるため","Teams 絵文字の利用数を数えるため"],ans:0,exp:"Identity Secure Score は、ID セキュリティの状態や改善余地を把握するための指標です。"},
-  {id:"AB-32",q:"App registrations と Enterprise apps を理解する主な理由として適切なものはどれですか。",opts:["アプリと ID 基盤の接続・権限の考え方を押さえるため","PowerPoint のスライドマスターを設定するため","PDF にしおりを付けるため","物理LANを敷設するため"],ans:0,exp:"App registrations と Enterprise apps は、アプリ連携や権限管理の理解に関わる重要な概念です。"},
-  {id:"AB-33",q:"Microsoft Purview Information Protection の代表的な役割として適切なものはどれですか。",opts:["情報を分類・ラベル付けし、保護につなげる","PC の充電速度を上げる","Teams 会議の録画時間を延ばす","Web フォントを配布する"],ans:0,exp:"Information Protection は、情報の分類やラベル付けを通じて保護を行う考え方に関係します。"},
-  {id:"AB-34",q:"Microsoft Purview におけるデータ分類の理解として適切なものはどれですか。",opts:["情報の種類や機密性に応じて整理・識別すること","画像の解像度を下げること","ファンの回転数を制御すること","Teams 通知をオフにすること"],ans:0,exp:"データ分類は、情報の内容や機密性に応じて適切に識別・管理するための基本です。"},
-  {id:"AB-35",q:"Copilot がデータにアクセスする仕組みの理解として最も適切なものはどれですか。",opts:["Microsoft 365 上の既存のデータや権限モデルを前提に動く","常にインターネット上の全情報を無制限に読む","PC のローカルファイルだけを必ず優先する","物理サーバーの BIOS を直接読む"],ans:0,exp:"Copilot は Microsoft 365 内のデータや権限の仕組みを前提に動作することを理解する必要があります。"},
-  {id:"AB-36",q:"Copilot が Microsoft Graph や既存のアクセス許可を使うことの意味として適切なものはどれですか。",opts:["既存の権限や保護設定が応答内容にも影響する","誰でもすべてのデータを見られるようになる","ライセンス管理が不要になる","ネットワーク機器が自動交換される"],ans:0,exp:"Copilot の応答は、Microsoft Graph や既存の権限・保護設定の影響を受けます。"},
-  {id:"AB-37",q:"Responsible AI principles を理解する目的として最も適切なものはどれですか。",opts:["AI を安全かつ適切に運用する考え方を押さえるため","必ず AI にすべてを任せるため","アプリの色だけを統一するため","ライセンス費用をゼロにするため"],ans:0,exp:"責任ある AI の考え方は、安全性、公平性、説明可能性などを踏まえた運用に関わります。"},
-  {id:"AB-38",q:"Microsoft Purview Data Explorer の用途として最も適切なものはどれですか。",opts:["機密情報やデータの所在を把握する","PC のディスクを物理交換する","ブラウザーのテーマを変更する","Teams の会議時間を延長する"],ans:0,exp:"Data Explorer は、どこにどのようなデータがあるかを把握するために役立ちます。"},
-  {id:"AB-39",q:"Microsoft Purview DLP で『alerts』を確認する目的として適切なものはどれですか。",opts:["機密情報に関するポリシー違反や懸念動作に対応するため","PowerPoint の誤字を探すため","Teams の通話品質を測るため","PC のバッテリー残量を確認するため"],ans:0,exp:"DLP アラートは、機密情報の持ち出しや共有に関する懸念動作を把握するために使います。"},
-  {id:"AB-40",q:"Communication Compliance で確認する『policy violations』として適切なものはどれですか。",opts:["コミュニケーション上のポリシー違反","SharePoint の配色ルール違反","Excel の計算式エラー","Windows の壁紙設定ミス"],ans:0,exp:"Communication Compliance は、コミュニケーション内容に関するポリシー違反の検知に関わります。"},
-  {id:"AB-41",q:"Microsoft Purview activity explorer の用途として最も適切なものはどれですか。",opts:["ユーザーの関連アクティビティを確認する","PC の物理メモリを増設する","モニターの色温度を調整する","Power Apps の画面レイアウトを固定する"],ans:0,exp:"Activity explorer では、データやポリシーに関係するユーザー活動を確認できます。"},
-  {id:"AB-42",q:"DSPM for AI の理解として最も適切なものはどれですか。",opts:["AI 活動に関するリスクや管理状況を把握するための機能","Webサイトの画像最適化機能","Teams の雑音除去だけを行う機能","Power BI のグラフ自動配色機能"],ans:0,exp:"DSPM for AI は、AI 活動の可視化やリスク把握に関係する機能です。"},
-  {id:"AB-43",q:"SharePoint Advanced Management の restricted site access を理解する目的として適切なものはどれですか。",opts:["特定サイトへのアクセス制御をより厳格にするため","PC の起動を高速化するため","Teams の通知を増やすため","動画編集のレンダリングを高速化するため"],ans:0,exp:"restricted site access は、SharePoint の特定サイトに対するアクセスを厳格に制御する考え方です。"},
-  {id:"AB-44",q:"Copilot 機能の有効化・無効化を理解する意味として最も適切なものはどれですか。",opts:["組織の方針や利用段階に応じて機能を制御するため","必ず全機能を常時オンにするため","PC の色温度を一定にするため","ネットワーク配線を省くため"],ans:0,exp:"Copilot は機能ごとの利用方針や段階導入を考える必要があるため、オンオフの理解が重要です。"},
-  {id:"AB-45",q:"Researcher のユースケースとして最も適切なものはどれですか。",opts:["調査や情報整理を支援する場面","PC の部品交換","会議室の照明制御","SharePoint の物理サーバー設置"],ans:0,exp:"Researcher は、調査や情報収集・整理の支援に向く機能として理解するとよいです。"},
-  {id:"AB-46",q:"Analyst のユースケースとして最も適切なものはどれですか。",opts:["分析や考察を支援する場面","ノートPC の修理","プリンターのトナー交換","LAN ケーブルの圧着"],ans:0,exp:"Analyst は、データや情報の分析・考察を支援する用途として整理できます。"},
-  {id:"AB-47",q:"カスタムエージェントのユースケースとして最も適切なものはどれですか。",opts:["特定業務や部門に合わせた対話体験を用意する","必ず全社共通でまったく同じ会話だけを行う","Exchange メールボックスを物理保存する","Teams 会議室機器を設置する"],ans:0,exp:"カスタムエージェントは、特定業務や部門要件に合わせて対話体験を設計する用途に向きます。"},
-  {id:"AB-48",q:"Copilot ライセンスの割り当てに関する基本管理タスクとして適切なものはどれですか。",opts:["対象ユーザーへライセンスを割り当てる","PC のメモリを増設する","会議室の座席表を変更する","ブラウザーの履歴を削除する"],ans:0,exp:"管理者は Copilot を使う対象ユーザーへ適切にライセンスを割り当てます。"},
-  {id:"AB-49",q:"エージェントに対するユーザーアクセス設定や承認プロセスを理解する理由として最も適切なものはどれですか。",opts:["誰が使えるか、公開前に何を確認するかを管理するため","必ず承認なしで公開するため","PC の壁紙を配布するため","Teams のチャット背景を変更するため"],ans:0,exp:"エージェントは利用者範囲や公開前の承認フローを管理する観点が重要です。"},
-  {id:"AB-50",q:"Microsoft 365 管理センターや Power Platform 管理センターでエージェントを監視する主な目的として適切なものはどれですか。",opts:["利用状況、運用状況、ライフサイクルを把握するため","PC の音量を上げるため","SharePoint の色を変更するため","Outlook の署名を装飾するため"],ans:0,exp:"エージェント管理では、利用状況、運用インサイト、ライフサイクル把握が基本です。"}
+/* ===== DATA ===== */
+
+/* PL-900: Power Platform Fundamentals (50問) */
+const PL9_Q=[
+  {id:"PL9-01",q:"Microsoft Power Platform の主な価値として最も適切なものはどれですか。",opts:["高度な3Dモデリングを行うこと","ローコード/ノーコードで業務ソリューションを構築できること","OSを仮想化すること","ネットワーク機器を物理的に管理すること"],ans:1,exp:"Power Platform の中核価値は、ローコード/ノーコードでアプリ作成、業務自動化、データ活用、Web公開などを実現できる点です。"},
+  {id:"PL9-02",q:"Power Platform を構成する主なサービスの組み合わせとして正しいものはどれですか。",opts:["Power Apps / Power Automate / Power BI / Power Pages","Azure VM / Azure Functions / Azure SQL / Azure Blob","Word / Excel / PowerPoint / Outlook","GitHub / VS Code / Docker / npm"],ans:0,exp:"Power Platform は Power Apps, Power Automate, Power BI, Power Pages が主要サービスです。Copilot Studio も含まれます。"},
+  {id:"PL9-03",q:"Power Apps の説明として最も適切なものはどれですか。",opts:["ローコードで業務アプリを作成できるサービス","SQLデータベース管理ツール","メールクライアントソフト","ネットワーク監視ツール"],ans:0,exp:"Power Apps はローコードで業務アプリケーションを迅速に構築できるサービスです。"},
+  {id:"PL9-04",q:"Power Automate の主な用途として最も適切なものはどれですか。",opts:["3Dアニメーションの作成","業務プロセスやタスクの自動化","物理ネットワーク機器の設定","OSカーネルの更新"],ans:1,exp:"Power Automate は、業務プロセスやタスクを自動化するためのサービスです。"},
+  {id:"PL9-05",q:"Power BI の主な用途として最も適切なものはどれですか。",opts:["業務データの可視化と分析","画像編集","ソースコード管理","デバイスドライバーの更新"],ans:0,exp:"Power BI は業務データをダッシュボードやレポートで可視化・分析するサービスです。"},
+  {id:"PL9-06",q:"Power Pages の主な用途として最も適切なものはどれですか。",opts:["外部向けのWebサイトやポータルの構築","社内PCのBIOS更新","動画編集","メモリの増設"],ans:0,exp:"Power Pages は外部ユーザー向けのWebサイトやポータルを構築するサービスです。"},
+  {id:"PL9-07",q:"Dataverse の説明として最も適切なものはどれですか。",opts:["Power Platform の標準データプラットフォーム","ネットワーク負荷分散装置","印刷管理ソフト","ブラウザーのプラグイン"],ans:0,exp:"Dataverse は Power Platform 全体で使える標準的なデータ保存・管理の基盤です。"},
+  {id:"PL9-08",q:"Dataverse の『テーブル』は何に相当しますか。",opts:["データを行と列で管理する構造","ネットワークスイッチの物理ポート","プリンターの給紙トレイ","メールの添付ファイル"],ans:0,exp:"Dataverse のテーブルは、リレーショナルデータベースのテーブルと同様、行と列でデータを管理します。"},
+  {id:"PL9-09",q:"コネクタの役割として最も適切なものはどれですか。",opts:["外部サービスやデータソースとPower Platformを接続すること","PCのUSBポートを増設すること","Windowsの壁紙を変更すること","プリンターのインクを交換すること"],ans:0,exp:"コネクタは、Power Platform と外部サービス（SharePoint, SQL, Twitter 等）を接続する仕組みです。"},
+  {id:"PL9-10",q:"キャンバスアプリの特徴として最も適切なものはどれですか。",opts:["ドラッグ＆ドロップで自由に画面をデザインできる","Dataverse のテーブル構造に沿って自動生成される","必ずコマンドラインで操作する","Excelファイルの中でしか動作しない"],ans:0,exp:"キャンバスアプリは、画面レイアウトを自由にデザインできるのが特徴です。"},
+  {id:"PL9-11",q:"モデル駆動型アプリの特徴として最も適切なものはどれですか。",opts:["Dataverseのデータモデルに基づいてUIが自動構成される","画面を完全に自由にデザインする","HTMLを手書きする必要がある","Power BIのレポート内でしか動かない"],ans:0,exp:"モデル駆動型アプリは、Dataverse のテーブル構造に基づいてフォームやビューが自動構成されます。"},
+  {id:"PL9-12",q:"Power Automate の『クラウドフロー』と『デスクトップフロー』の違いとして正しいものはどれですか。",opts:["クラウドフローはクラウド上で動作し、デスクトップフローはPC上のUI操作を自動化する","両者に違いはない","クラウドフローはPC専用、デスクトップフローはクラウド専用","デスクトップフローはモバイルアプリである"],ans:0,exp:"クラウドフローはクラウドサービス間の自動化、デスクトップフローはPC上のアプリやUI操作の自動化（RPA）です。"},
+  {id:"PL9-13",q:"Power BI で『ダッシュボード』と『レポート』の関係として適切なものはどれですか。",opts:["レポートのビジュアルをピン留めしてダッシュボードを構成する","ダッシュボードからレポートが自動生成される","両者は完全に同じもの","レポートはExcelでしか作れない"],ans:0,exp:"Power BI では、レポート内のビジュアルをピン留めしてダッシュボードにまとめます。"},
+  {id:"PL9-14",q:"Power BI Desktop と Power BI サービスの関係として正しいものはどれですか。",opts:["Desktopでレポートを作成し、サービスに発行して共有する","サービスでしかレポートは作れない","Desktopは廃止されている","両者は同じアプリケーション"],ans:0,exp:"Power BI Desktop でレポートを作成・編集し、Power BI サービスに発行して組織内で共有します。"},
+  {id:"PL9-15",q:"Power Automate のテンプレートの利点として最も適切なものはどれですか。",opts:["よくある自動化パターンをすぐに利用開始できる","テンプレートは有料でしか使えない","テンプレートはカスタマイズできない","テンプレートはデスクトップフロー専用"],ans:0,exp:"テンプレートにより、一般的な自動化シナリオをすぐに使い始められ、カスタマイズも可能です。"},
+  {id:"PL9-16",q:"Power Apps でSharePointリストをデータソースにする利点として適切なものはどれですか。",opts:["既存のSharePointデータを活用してアプリを素早く作成できる","SharePointリストが自動的に削除される","Power BIレポートが自動で作られる","Dataverseが不要になる"],ans:0,exp:"SharePoint リストを直接データソースにすることで、既存データを活用した迅速なアプリ開発が可能です。"},
+  {id:"PL9-17",q:"『ソリューション』の役割として最も適切なものはどれですか。",opts:["アプリやフローなどのコンポーネントをまとめて管理・移行する","PCのトラブルシューティングツール","ネットワーク障害を自動修復する","Excelの計算式エラーを修正する"],ans:0,exp:"ソリューションは、アプリ、フロー、テーブルなどをパッケージとして管理し、環境間で移行できる仕組みです。"},
+  {id:"PL9-18",q:"環境（Environment）の役割として最も適切なものはどれですか。",opts:["Power Platform のリソースを分離して管理する空間","PCの物理的な設置場所","ブラウザーの言語設定","メールの送信サーバー"],ans:0,exp:"環境は、アプリやデータなどのリソースを論理的に分離して管理するための空間です。"},
+  {id:"PL9-19",q:"Power Platform の管理センターで行えることとして適切なものはどれですか。",opts:["環境の作成、DLP ポリシーの設定、分析の確認","3Dモデルのレンダリング","ネットワークケーブルの敷設","OSのインストール"],ans:0,exp:"Power Platform 管理センターでは、環境管理、DLP ポリシー、分析情報の確認などが行えます。"},
+  {id:"PL9-20",q:"DLP（データ損失防止）ポリシーの目的として最も適切なものはどれですか。",opts:["コネクタの利用を制御してデータ流出を防ぐ","PCのディスク容量を増やす","アプリの画面デザインを統一する","Power BIのグラフ色を変更する"],ans:0,exp:"DLP ポリシーは、コネクタのグループ分けにより意図しないデータ共有を防止する仕組みです。"},
+  {id:"PL9-21",q:"Copilot Studio の主な価値として最も適切なものはどれですか。",opts:["会話型エージェントや Copilot 体験を構築・拡張できる","Windows のレジストリを編集する","物理サーバーを増設する","Excel のセル幅だけを統一する"],ans:0,exp:"Copilot Studio は、会話型エージェントの構築や拡張を行うための基盤として理解するとよいです。"},
+  {id:"PL9-22",q:"Power FX の使いどころとして最も適切なものはどれですか。",opts:["アプリ内の計算や表示条件を表現する","物理ネットワーク構成を設計する","Windows カーネルを更新する","Web サーバーを増設する"],ans:0,exp:"Power FX は、条件分岐や計算などを低コードで記述する際に使います。"},
+  {id:"PL9-23",q:"Power Platform における Copilot や生成 AI の価値として適切なものはどれですか。",opts:["作成や変更の補助によって業務アプリ開発の生産性を高める","常に人の確認なしで意思決定を確定する","ネットワーク帯域を物理的に増やす","ライセンスを自動で無料化する"],ans:0,exp:"Copilot や生成 AI は、作成、要約、変更提案などを支援し、生産性向上に寄与します。"},
+  {id:"PL9-24",q:"Power Platform の複数サービスを組み合わせる代表例として適切なものはどれですか。",opts:["Power Apps で入力し、Dataverse に保存し、Power Automate で通知する","Power Pages で CPU を交換する","Power BI でネットワークケーブルを接続する","Dataverse で液晶モニターを修理する"],ans:0,exp:"Power Platform は各サービスを組み合わせて、入力・保存・自動化・公開まで一連の業務体験を作れます。"},
+  {id:"PL9-25",q:"会話を通じて Dataverse のテーブルや列を作成・変更する話題が含まれるのは、どの領域ですか。",opts:["Dataverse の管理","Exchange Online の移行","PowerPoint の共同編集","Teams 会議の録画"],ans:0,exp:"現行の学習ガイドには、会話を通じたテーブルや列の作成・変更も含まれています。"},
+  {id:"PL9-26",q:"Dataverse のデータを Excel などとやり取りする理解として適切なものはどれですか。",opts:["入出力の方法を理解することが重要である","Dataverse は外部ファイルと一切連携できない","常に画像形式でしか出力できない","PDF にしか出力できない"],ans:0,exp:"試験では、Dataverse データのインポート・エクスポートの考え方を理解しているかが問われます。"},
+  {id:"PL9-27",q:"Power Platform のセキュリティモデルを理解する目的として最も適切なものはどれですか。",opts:["誰が何にアクセスできるかを適切に制御するため","PC の電源設定を自動変更するため","写真の解像度を調整するため","Teams の通知音を変更するため"],ans:0,exp:"セキュリティモデルは、ユーザーやロールごとのアクセス制御を考えるうえで重要です。"},
+  {id:"PL9-28",q:"開発・検証・本番で環境を分ける理由として最も適切なものはどれですか。",opts:["変更の影響を管理しやすくするため","常にライセンス費用がゼロになるため","ネットワーク遅延を完全になくすため","PC の発熱を抑えるため"],ans:0,exp:"環境を分けることで、開発中の変更が本番へ不用意に影響することを防ぎやすくなります。"},
+  {id:"PL9-29",q:"『画面自由度を優先する』か『データ構造中心で構築する』かでアプリ種別を選ぶ場合、正しい組み合わせはどれですか。",opts:["前者はキャンバスアプリ、後者はモデル駆動型アプリ","前者は Power Pages、後者は Excel","前者は Teams、後者は Outlook","前者は SharePoint、後者は Word"],ans:0,exp:"自由な画面設計ならキャンバスアプリ、Dataverse 中心ならモデル駆動型アプリが基本です。"},
+  {id:"PL9-30",q:"Power Automate の文書自動化のユースケースとして最も適切なものはどれですか。",opts:["フォーム入力や承認結果に応じて文書処理を進める","GPU ドライバーを更新する","動画のフレーム補間を行う","無線LANのチャネルを変更する"],ans:0,exp:"Power Automate は、Forms や承認などと連携して文書処理を自動化するシナリオに向きます。"},
+  {id:"PL9-31",q:"Power Automate の『承認』機能の説明として最も適切なものはどれですか。",opts:["申請・承認ワークフローを自動化できる","承認は口頭でのみ行う","ExcelのVBAマクロで実行する","メールの転送ルールのこと"],ans:0,exp:"Power Automate には組み込みの承認機能があり、申請と承認のワークフローを自動化できます。"},
+  {id:"PL9-32",q:"Power BI の『データセット』の説明として最も適切なものはどれですか。",opts:["レポートの元となるデータの集まり","ハードディスクのパーティション","CPUのキャッシュメモリ","ネットワークのサブネット"],ans:0,exp:"データセットは、Power BI レポートの基盤となるデータのコレクションです。"},
+  {id:"PL9-33",q:"Power BI の共有方法として適切なものはどれですか。",opts:["ワークスペースで共有しアクセス権を管理する","USBメモリで物理的に配布する","FAXで送信する","紙に印刷して郵送する"],ans:0,exp:"Power BI サービスのワークスペースを使って、レポートやダッシュボードを共有・管理します。"},
+  {id:"PL9-34",q:"Power Pages でサイトを作る方法として学習対象に含まれるものはどれですか。",opts:["サイト作成の複数の方法を理解すること","必ず HTML を手書きすること","Excel からしか作成できないこと","印刷設定だけを変更すること"],ans:0,exp:"Power Pages では、用途に応じた複数の作成方法を理解することが求められます。"},
+  {id:"PL9-35",q:"Power Pages でページを変更したりコンポーネントを追加したりする目的として適切なものはどれですか。",opts:["サイトの内容や体験を用途に合わせて調整するため","PC の CPU 使用率を下げるため","Azure サブスクリプションを解約するため","物理スイッチの設定を変えるため"],ans:0,exp:"Power Pages では、ページ変更やコンポーネント構成により、必要な情報や操作体験を整えます。"},
+  {id:"PL9-36",q:"Power Pages の代表的なユースケースとして最も適切なものはどれですか。",opts:["外部ユーザー向けの問い合わせ・申請・セルフサービスサイト","社内PCの BIOS 更新","動画編集ワークステーションの構築","メールサーバーの物理移設"],ans:0,exp:"Power Pages は、外部ユーザーに向けた申請・問い合わせ・情報提供サイトに向いています。"},
+  {id:"PL9-37",q:"Power Pages と Power Apps の違いとして最も適切なものはどれですか。",opts:["Power Pages は主にWebサイト、Power Apps は主に業務アプリに向く","両者は完全に同じ製品である","Power Pages はデータを扱えない","Power Apps は共有できない"],ans:0,exp:"Power Pages は外部向けWeb体験、Power Apps は業務アプリ体験という使い分けが基本です。"},
+  {id:"PL9-38",q:"作成したクラウドフローをチームで使えるようにしたい場合、基本操作として適切なものはどれですか。",opts:["フローを共有する","PC の壁紙を統一する","ブラウザーの拡張機能を削除する","会議室のモニターを交換する"],ans:0,exp:"クラウドフローも共有設定によって、他のユーザーやチームに利用させることができます。"},
+  {id:"PL9-39",q:"Power BI で『行レベル セキュリティ（RLS）』を使う目的として適切なものはどれですか。",opts:["ユーザーごとに表示するデータ行を制限する","レポートの色を変更する","グラフの種類を固定する","データセットを削除する"],ans:0,exp:"RLS を使うと、同じレポートでもユーザーのロールに応じて表示されるデータ行を制限できます。"},
+  {id:"PL9-40",q:"Power Automate でトリガーとアクションの関係として正しいものはどれですか。",opts:["トリガーがフローを開始し、アクションが処理を実行する","トリガーとアクションは同じもの","アクションがフローを開始する","トリガーは不要"],ans:0,exp:"トリガーは『いつフローが開始するか』を定義し、アクションは『何をするか』を定義します。"},
+  {id:"PL9-41",q:"Power Apps の『ギャラリー』コントロールの用途として適切なものはどれですか。",opts:["データの一覧をリスト表示する","音楽を再生する","ネットワーク速度を測定する","CPUの温度を表示する"],ans:0,exp:"ギャラリーコントロールは、データソースのレコードを一覧表示するために使います。"},
+  {id:"PL9-42",q:"Power Apps の『フォーム』コントロールの用途として適切なものはどれですか。",opts:["レコードの表示・編集・新規作成を行う","動画を録画する","ファイルを圧縮する","メールの署名を設定する"],ans:0,exp:"フォームコントロールは、データソースのレコードを閲覧・編集・作成するためのUIコンポーネントです。"},
+  {id:"PL9-43",q:"Dataverse の『列の型（データ型）』の例として正しいものはどれですか。",opts:["テキスト、数値、日付、選択肢","USB-A、USB-C、HDMI、DisplayPort","PDF、DOCX、XLSX、PPTX","HTTP、FTP、SMTP、DNS"],ans:0,exp:"Dataverse のテーブル列には、テキスト、数値、日付、選択肢などのデータ型を設定します。"},
+  {id:"PL9-44",q:"Power Platform のライセンス体系の理解として適切なものはどれですか。",opts:["利用するサービスや機能に応じたライセンスプランが必要","すべて完全無料で制限なし","物理サーバーごとに課金される","PCの台数で課金される"],ans:0,exp:"Power Platform はサービスや利用範囲に応じたライセンスが用意されています。"},
+  {id:"PL9-45",q:"Power Automate の『条件分岐』の説明として適切なものはどれですか。",opts:["条件によって異なるアクションを実行する","フローを必ず2つに分割する","フローを停止するためだけに使う","承認の代わりに使う"],ans:0,exp:"条件分岐を使うと、True/False や値の比較結果に応じて異なる処理を実行できます。"},
+  {id:"PL9-46",q:"Power BI の『DAX』の説明として適切なものはどれですか。",opts:["データモデルで使う数式言語","Power Appsのプログラミング言語","HTMLのテンプレートエンジン","ネットワークプロトコル"],ans:0,exp:"DAX（Data Analysis Expressions）は Power BI のデータモデルで計算式やメジャーを記述する言語です。"},
+  {id:"PL9-47",q:"Microsoft Dataverse for Teams の説明として適切なものはどれですか。",opts:["Teams内で簡易的にDataverseを利用できる機能","Teamsの通話品質を改善する機能","Teamsの背景画像を管理する機能","Teamsのチャネル名を変更する機能"],ans:0,exp:"Dataverse for Teams は、Teams 環境内で軽量な Dataverse を利用できる機能です。"},
+  {id:"PL9-48",q:"カスタムコネクタの説明として適切なものはどれですか。",opts:["標準コネクタにないサービスと接続するために作成するコネクタ","Microsoft が事前に用意したコネクタ","物理的なケーブルコネクタ","ブラウザーのプラグイン"],ans:0,exp:"カスタムコネクタは、標準で用意されていないAPIやサービスに接続するために独自に作成します。"},
+  {id:"PL9-49",q:"Power Apps の公開（Publish）の説明として適切なものはどれですか。",opts:["アプリの変更をユーザーが利用できる状態にする","アプリを完全に削除する","アプリのソースコードを印刷する","アプリをExcelに変換する"],ans:0,exp:"公開することで、編集した最新バージョンのアプリをユーザーが使えるようになります。"},
+  {id:"PL9-50",q:"Power Platform における『マネージド ソリューション』と『アンマネージド ソリューション』の違いとして適切なものはどれですか。",opts:["マネージドは本番環境向けでカスタマイズ制限あり、アンマネージドは開発向けで自由に編集可能","両者に違いはない","マネージドはモバイル専用","アンマネージドは自動削除される"],ans:0,exp:"マネージドソリューションは本番環境にインポートし直接編集不可、アンマネージドは開発環境で自由に編集できます。"}
 ];
 
+/* AB-900: Microsoft 365 Administration Basics (50問) */
+const AB9_Q=[
+  {id:"AB9-01",q:"組織のドメイン名や全体設定を確認・構成する中心的な管理画面はどれですか。",opts:["Microsoft 365 管理センター","Power BI サービス","Windows レジストリエディター","Visual Studio Code"],ans:0,exp:"Microsoft 365 管理センターは、ドメイン名や組織設定などの全体管理に使います。"},
+  {id:"AB9-02",q:"メールボックスや配布リストの管理に最も適したものはどれですか。",opts:["Exchange Online 管理センター","SharePoint 管理センター","Teams 会議画面","Power Pages デザインスタジオ"],ans:0,exp:"メールボックスや配布リストは、Exchange Online 管理センターで扱う代表的な対象です。"},
+  {id:"AB9-03",q:"SharePoint のサイト、ライブラリ、フォルダーの構成に最も関係するものはどれですか。",opts:["SharePoint 管理機能","Defender for Endpoint","Outlook カレンダー","Copilot Analytics だけ"],ans:0,exp:"SharePoint 管理では、サイト、ライブラリ、フォルダーとその権限設計を理解することが重要です。"},
+  {id:"AB9-04",q:"チーム、チャネル、ポリシーの管理に最も関係する管理センターはどれですか。",opts:["Teams 管理センター","Exchange 管理センター","Purview ポータル","Certiport"],ans:0,exp:"Teams 管理センターでは、チーム、チャネル、ポリシーなどを管理します。"},
+  {id:"AB9-05",q:"ゼロトラストの考え方に最も近いものはどれですか。",opts:["社内ネットワークは常に無条件で信頼する","明示的に検証し、最小権限でアクセスさせる","MFA を使わない","監査ログは不要"],ans:1,exp:"ゼロトラストでは、常に検証し、必要最小限の権限を与えることが基本です。"},
+  {id:"AB9-06",q:"『認証』と最も関係が深いものはどれですか。",opts:["その人が誰であるかを確認すること","ファイルの色を変更すること","印刷設定を保存すること","アプリの画面レイアウトを調整すること"],ans:0,exp:"認証は、アクセスしてきた相手が誰であるかを確認する行為です。"},
+  {id:"AB9-07",q:"条件付きアクセスの主な役割として最も適切なものはどれですか。",opts:["ユーザーや条件に応じてアクセス制御を適用する","Teams 会議の背景画像を変更する","Web パーツの色を変える","電源管理を最適化する"],ans:0,exp:"条件付きアクセスは、ユーザー、場所、デバイス状態などに応じてアクセス制御をかける仕組みです。"},
+  {id:"AB9-08",q:"SSO（シングルサインオン）の主な利点として適切なものはどれですか。",opts:["1回の認証で複数のアプリにアクセスしやすくする","ライセンス費用を半額にする","PC を自動修理する","SharePoint サイトを自動生成する"],ans:0,exp:"SSO により、ユーザーは一度の認証で複数のサービスへアクセスしやすくなります。"},
+  {id:"AB9-09",q:"Privileged Identity Management（PIM）の主な目的として最も適切なものはどれですか。",opts:["特権ロールの管理を強化する","社員の勤怠を記録する","Web サイトを公開する","メール署名を統一する"],ans:0,exp:"PIM は特権ロールを必要時だけ付与するなど、管理者権限の管理強化に役立ちます。"},
+  {id:"AB9-10",q:"ユーザーと管理者のアクティビティを確認したい場合、何を確認するのが適切ですか。",opts:["監査ログ","壁紙設定","ブラウザー履歴だけ","PowerPoint の発表者ツール"],ans:0,exp:"監査ログを使うと、ユーザーや管理者の操作履歴を確認できます。"},
+  {id:"AB9-11",q:"機密情報の外部送信を防ぐ代表的な Microsoft Purview 機能はどれですか。",opts:["DLP","Viva Engage","Bookings","Whiteboard"],ans:0,exp:"DLP は、機密情報の漏えい防止に関する代表的な Purview 機能です。"},
+  {id:"AB9-12",q:"文書やメールに対して機密度に応じた保護を適用したい場合、最も関係が深いものはどれですか。",opts:["秘密度ラベル","Teams ステッカー","To Do リスト","Forms テーマ"],ans:0,exp:"秘密度ラベルは、文書やメールに機密度に応じた分類と保護を適用するために使います。"},
+  {id:"AB9-13",q:"一定期間の保管や削除ルールに関わる概念として最も適切なものはどれですか。",opts:["リテンション","リボンUI","コンテナー","自動応答"],ans:0,exp:"リテンションは、情報をどのくらい保持し、いつ削除するかというルールの考え方です。"},
+  {id:"AB9-14",q:"コンプライアンスリスクと推奨事項を把握するために使う代表的な機能はどれですか。",opts:["Compliance Manager","Paint","Snipping Tool","Windows Update"],ans:0,exp:"Compliance Manager は、コンプライアンス上のリスクや改善推奨を把握するために使います。"},
+  {id:"AB9-15",q:"内部不正や内部リスクの兆候を把握する用途に最も関係するものはどれですか。",opts:["Insider Risk Management","Power Query","SharePoint ビュー書式設定","Excel 条件付き書式"],ans:0,exp:"Insider Risk Management は、内部リスクの兆候を見つけて調査するための機能です。"},
+  {id:"AB9-16",q:"メールやファイルを横断的に検索し、調査や法務対応に役立てる機能として最も適切なものはどれですか。",opts:["eDiscovery のコンテンツ検索","Excel の置換","Teams の背景設定","Outlook のテーマ変更"],ans:0,exp:"eDiscovery のコンテンツ検索は、メールやファイルを横断的に検索する用途に使われます。"},
+  {id:"AB9-17",q:"SharePoint で過剰共有を把握するために学習対象として含まれるものはどれですか。",opts:["データアクセスガバナンスレポート","Excel のピボットグラフ","Word の校閲履歴","Teams の絵文字パック"],ans:0,exp:"AB-900 では、SharePoint の過剰共有を確認するためのレポート活用も学習対象です。"},
+  {id:"AB9-18",q:"Copilot とカスタムエージェントの関係について適切な説明はどれですか。",opts:["Copilot の組み込み機能と、用途に応じたカスタムエージェントは区別して理解する","両者は完全に同義である","カスタムエージェントは Exchange の別名である","Copilot は SharePoint サイト名のこと"],ans:0,exp:"AB-900 では、標準の Copilot 機能とカスタムエージェントを使い分けて理解することが重要です。"},
+  {id:"AB9-19",q:"Copilot のライセンスに関する理解として適切なものはどれですか。",opts:["月間ライセンスモデルと従量課金制を比較して理解する","必ず永久無料である","物理サーバー購入が必須である","Teams を削除しないと使えない"],ans:0,exp:"Copilot には月間ライセンスモデルと従量課金の考え方があり、用途に応じて把握する必要があります。"},
+  {id:"AB9-20",q:"Copilot やエージェントの導入状況や利用状況の把握に関して適切なものはどれですか。",opts:["Copilot Analytics や管理センターで監視できる","監視機能は学習範囲外である","紙の申請書でしか確認できない","利用状況は一切確認できない"],ans:0,exp:"Copilot Analytics や管理センターを使うと、導入状況や利用状況を把握できます。"},
+  {id:"AB9-21",q:"ユーザーやグループに割り当てるライセンスの種類が重要な理由として最も適切なものはどれですか。",opts:["利用できる Microsoft 365 機能が変わるため","画面の明るさが変わるため","PC の重量が変わるため","ネットワーク配線が不要になるため"],ans:0,exp:"ライセンス種別によって、利用できる Microsoft 365 機能やサービス範囲が変わります。"},
+  {id:"AB9-22",q:"組織のドメイン名や org settings を確認する場所として最も適切なものはどれですか。",opts:["Microsoft 365 管理センター","Power Automate maker portal","Power Pages デザインスタジオ","Teams 会議の参加画面"],ans:0,exp:"ドメインや組織設定は Microsoft 365 管理センターで確認・構成する代表項目です。"},
+  {id:"AB9-23",q:"SharePoint サイトで適切なロールや権限を考える主な目的はどれですか。",opts:["必要な人に必要な範囲だけアクセスさせるため","ページの背景色を変えるため","動画の圧縮率を変えるため","PC のファンを静音化するため"],ans:0,exp:"SharePoint では、サイト権限を適切に設計することで情報共有と保護の両立を図ります。"},
+  {id:"AB9-24",q:"Teams 管理センターで扱う代表的な対象として正しいものはどれですか。",opts:["チーム、チャネル、ポリシー","メールボックス、配布リスト、トランスポートルール","機密度ラベル、DLP ポリシー、eDiscovery ケース","Power Apps の画面コントロール"],ans:0,exp:"Teams 管理センターでは、チーム、チャネル、通話・会議関連ポリシーなどを扱います。"},
+  {id:"AB9-25",q:"『認可』の説明として最も適切なものはどれですか。",opts:["認証された相手に何を許可するかを決めること","誰であるかを確認することだけ","物理サーバーを増設すること","PDF を印刷すること"],ans:0,exp:"認可は、認証されたユーザーにどのリソースへのアクセスを許可するかを決めることです。"},
+  {id:"AB9-26",q:"Microsoft 365 のセキュリティ原則で『threat protection and intelligence』を理解する目的として適切なものはどれですか。",opts:["脅威を検知・把握し、対策につなげるため","PowerPoint のデザインテンプレートを選ぶため","SharePoint の配色を決めるため","Teams 会議の背景画像を変更するため"],ans:0,exp:"脅威保護とインテリジェンスは、攻撃や不審な活動を把握し対応するための考え方です。"},
+  {id:"AB9-27",q:"Microsoft Defender XDR の理解として最も適切なものはどれですか。",opts:["複数領域の脅威情報を横断的に扱うセキュリティ機能群","WebサイトのHTML編集ツール","ファイル圧縮専用ソフト","メール署名を統一するツール"],ans:0,exp:"Defender XDR は、複数のセキュリティシグナルを横断して脅威を把握するための機能群です。"},
+  {id:"AB9-28",q:"Microsoft Entra の機能として最も関係が深いものはどれですか。",opts:["ID とアクセスの管理","Power Pages サイトの配色調整","Teams 会議の録画編集","Excel マクロの作成"],ans:0,exp:"Microsoft Entra は、ID 管理やアクセス制御の中核となるサービスです。"},
+  {id:"AB9-29",q:"組織で適切なセキュリティオブジェクトを使い分ける例として正しいものはどれですか。",opts:["個人にはユーザー、まとめて権限制御する単位にはグループを使う","常に全員を1つの共有アカウントにする","権限設定にユーザーもグループも不要である","物理的な会議室をセキュリティオブジェクトとして使う"],ans:0,exp:"ユーザーは個人、グループはまとめた権限管理に向いており、使い分けが重要です。"},
+  {id:"AB9-30",q:"MFA、条件付きアクセス、リスクの高いサインインに関連する問題を確認したい場合、最も適切な考え方はどれですか。",opts:["サインイン関連のトラブルシュートツールを使い分ける","Excel のセル結合を確認する","Teams の背景画像を変更する","Outlook の閲覧ウィンドウを閉じる"],ans:0,exp:"AB-900 では、MFA や条件付きアクセス、risky sign-ins に関する確認手段を理解することが求められます。"},
+  {id:"AB9-31",q:"Identity Secure Score を確認する主な目的として適切なものはどれですか。",opts:["ID セキュリティの改善状況や推奨策を把握するため","PC の温度を測るため","Word の余白を整えるため","Teams 絵文字の利用数を数えるため"],ans:0,exp:"Identity Secure Score は、ID セキュリティの状態や改善余地を把握するための指標です。"},
+  {id:"AB9-32",q:"App registrations と Enterprise apps を理解する主な理由として適切なものはどれですか。",opts:["アプリと ID 基盤の接続・権限の考え方を押さえるため","PowerPoint のスライドマスターを設定するため","PDF にしおりを付けるため","物理LANを敷設するため"],ans:0,exp:"App registrations と Enterprise apps は、アプリ連携や権限管理の理解に関わる重要な概念です。"},
+  {id:"AB9-33",q:"Microsoft Purview Information Protection の代表的な役割として適切なものはどれですか。",opts:["情報を分類・ラベル付けし、保護につなげる","PC の充電速度を上げる","Teams 会議の録画時間を延ばす","Web フォントを配布する"],ans:0,exp:"Information Protection は、情報の分類やラベル付けを通じて保護を行う考え方に関係します。"},
+  {id:"AB9-34",q:"Microsoft Purview におけるデータ分類の理解として適切なものはどれですか。",opts:["情報の種類や機密性に応じて整理・識別すること","画像の解像度を下げること","ファンの回転数を制御すること","Teams 通知をオフにすること"],ans:0,exp:"データ分類は、情報の内容や機密性に応じて適切に識別・管理するための基本です。"},
+  {id:"AB9-35",q:"Copilot がデータにアクセスする仕組みの理解として最も適切なものはどれですか。",opts:["Microsoft 365 上の既存のデータや権限モデルを前提に動く","常にインターネット上の全情報を無制限に読む","PC のローカルファイルだけを必ず優先する","物理サーバーの BIOS を直接読む"],ans:0,exp:"Copilot は Microsoft 365 内のデータや権限の仕組みを前提に動作することを理解する必要があります。"},
+  {id:"AB9-36",q:"Copilot が Microsoft Graph や既存のアクセス許可を使うことの意味として適切なものはどれですか。",opts:["既存の権限や保護設定が応答内容にも影響する","誰でもすべてのデータを見られるようになる","ライセンス管理が不要になる","ネットワーク機器が自動交換される"],ans:0,exp:"Copilot の応答は、Microsoft Graph や既存の権限・保護設定の影響を受けます。"},
+  {id:"AB9-37",q:"Responsible AI principles を理解する目的として最も適切なものはどれですか。",opts:["AI を安全かつ適切に運用する考え方を押さえるため","必ず AI にすべてを任せるため","アプリの色だけを統一するため","ライセンス費用をゼロにするため"],ans:0,exp:"責任ある AI の考え方は、安全性、公平性、説明可能性などを踏まえた運用に関わります。"},
+  {id:"AB9-38",q:"Microsoft Purview Data Explorer の用途として最も適切なものはどれですか。",opts:["機密情報やデータの所在を把握する","PC のディスクを物理交換する","ブラウザーのテーマを変更する","Teams の会議時間を延長する"],ans:0,exp:"Data Explorer は、どこにどのようなデータがあるかを把握するために役立ちます。"},
+  {id:"AB9-39",q:"Microsoft Purview DLP で『alerts』を確認する目的として適切なものはどれですか。",opts:["機密情報に関するポリシー違反や懸念動作に対応するため","PowerPoint の誤字を探すため","Teams の通話品質を測るため","PC のバッテリー残量を確認するため"],ans:0,exp:"DLP アラートは、機密情報の持ち出しや共有に関する懸念動作を把握するために使います。"},
+  {id:"AB9-40",q:"Communication Compliance で確認する『policy violations』として適切なものはどれですか。",opts:["コミュニケーション上のポリシー違反","SharePoint の配色ルール違反","Excel の計算式エラー","Windows の壁紙設定ミス"],ans:0,exp:"Communication Compliance は、コミュニケーション内容に関するポリシー違反の検知に関わります。"},
+  {id:"AB9-41",q:"Microsoft Purview activity explorer の用途として最も適切なものはどれですか。",opts:["ユーザーの関連アクティビティを確認する","PC の物理メモリを増設する","モニターの色温度を調整する","Power Apps の画面レイアウトを固定する"],ans:0,exp:"Activity explorer では、データやポリシーに関係するユーザー活動を確認できます。"},
+  {id:"AB9-42",q:"DSPM for AI の理解として最も適切なものはどれですか。",opts:["AI 活動に関するリスクや管理状況を把握するための機能","Webサイトの画像最適化機能","Teams の雑音除去だけを行う機能","Power BI のグラフ自動配色機能"],ans:0,exp:"DSPM for AI は、AI 活動の可視化やリスク把握に関係する機能です。"},
+  {id:"AB9-43",q:"SharePoint Advanced Management の restricted site access を理解する目的として適切なものはどれですか。",opts:["特定サイトへのアクセス制御をより厳格にするため","PC の起動を高速化するため","Teams の通知を増やすため","動画編集のレンダリングを高速化するため"],ans:0,exp:"restricted site access は、SharePoint の特定サイトに対するアクセスを厳格に制御する考え方です。"},
+  {id:"AB9-44",q:"Copilot 機能の有効化・無効化を理解する意味として最も適切なものはどれですか。",opts:["組織の方針や利用段階に応じて機能を制御するため","必ず全機能を常時オンにするため","PC の色温度を一定にするため","ネットワーク配線を省くため"],ans:0,exp:"Copilot は機能ごとの利用方針や段階導入を考える必要があるため、オンオフの理解が重要です。"},
+  {id:"AB9-45",q:"Researcher のユースケースとして最も適切なものはどれですか。",opts:["調査や情報整理を支援する場面","PC の部品交換","会議室の照明制御","SharePoint の物理サーバー設置"],ans:0,exp:"Researcher は、調査や情報収集・整理の支援に向く機能として理解するとよいです。"},
+  {id:"AB9-46",q:"Analyst のユースケースとして最も適切なものはどれですか。",opts:["分析や考察を支援する場面","ノートPC の修理","プリンターのトナー交換","LAN ケーブルの圧着"],ans:0,exp:"Analyst は、データや情報の分析・考察を支援する用途として整理できます。"},
+  {id:"AB9-47",q:"カスタムエージェントのユースケースとして最も適切なものはどれですか。",opts:["特定業務や部門に合わせた対話体験を用意する","必ず全社共通でまったく同じ会話だけを行う","Exchange メールボックスを物理保存する","Teams 会議室機器を設置する"],ans:0,exp:"カスタムエージェントは、特定業務や部門要件に合わせて対話体験を設計する用途に向きます。"},
+  {id:"AB9-48",q:"Copilot ライセンスの割り当てに関する基本管理タスクとして適切なものはどれですか。",opts:["対象ユーザーへライセンスを割り当てる","PC のメモリを増設する","会議室の座席表を変更する","ブラウザーの履歴を削除する"],ans:0,exp:"管理者は Copilot を使う対象ユーザーへ適切にライセンスを割り当てます。"},
+  {id:"AB9-49",q:"エージェントに対するユーザーアクセス設定や承認プロセスを理解する理由として最も適切なものはどれですか。",opts:["誰が使えるか、公開前に何を確認するかを管理するため","必ず承認なしで公開するため","PC の壁紙を配布するため","Teams のチャット背景を変更するため"],ans:0,exp:"エージェントは利用者範囲や公開前の承認フローを管理する観点が重要です。"},
+  {id:"AB9-50",q:"Microsoft 365 管理センターや Power Platform 管理センターでエージェントを監視する主な目的として適切なものはどれですか。",opts:["利用状況、運用状況、ライフサイクルを把握するため","PC の音量を上げるため","SharePoint の色を変更するため","Outlook の署名を装飾するため"],ans:0,exp:"エージェント管理では、利用状況、運用インサイト、ライフサイクル把握が基本です。"}
+];
+
+/* PL-200: Power Platform Functional Consultant (50問) */
+const PL2_Q=[
+  {id:"PL2-01",q:"Dataverse でビジネスルールを構成する主な目的は何ですか。",opts:["コードを書かずにフィールドレベルのロジックを適用するため","テーブルを物理的に削除するため","ネットワーク帯域を増やすため","PCのBIOSを更新するため"],ans:0,exp:"ビジネスルールは、ノーコードでフィールドの表示/非表示、必須化、値設定などのロジックを適用できます。"},
+  {id:"PL2-02",q:"Dataverse のセキュリティロールで『組織レベル』のアクセス権を付与するとどうなりますか。",opts:["組織全体のレコードにアクセスできる","自分のレコードだけアクセスできる","同じ部署のレコードだけアクセスできる","どのレコードにもアクセスできない"],ans:0,exp:"組織レベルのアクセス権では、テナント内の該当テーブルの全レコードにアクセスできます。"},
+  {id:"PL2-03",q:"モデル駆動型アプリで『サイトマップ』の役割として最も適切なものはどれですか。",opts:["アプリのナビゲーション構造を定義する","データベースのバックアップを取る","ネットワークの経路を設定する","メールの自動振り分けを行う"],ans:0,exp:"サイトマップは、モデル駆動型アプリのエリア、グループ、サブエリアによるナビゲーション構造を定義します。"},
+  {id:"PL2-04",q:"Dataverse の『ビュー』の説明として最も適切なものはどれですか。",opts:["テーブルのレコードをフィルター・ソートして一覧表示する定義","データベースを物理的にコピーする機能","ネットワークトポロジーの図","プリンターの印刷プレビュー"],ans:0,exp:"ビューは、テーブルのレコードを特定の列・フィルター・ソート条件で一覧表示するための定義です。"},
+  {id:"PL2-05",q:"モデル駆動型アプリの『フォーム』でセクションやタブを追加する目的は何ですか。",opts:["データ入力・表示のレイアウトを整理するため","データベースのテーブルを削除するため","OSを再インストールするため","ネットワーク速度を測定するため"],ans:0,exp:"フォームのセクションやタブを使い、ユーザーが見やすく入力しやすいレイアウトに整理します。"},
+  {id:"PL2-06",q:"Dataverse の『1対多（1:N）リレーションシップ』の説明として正しいものはどれですか。",opts:["親テーブルの1レコードに対し子テーブルの複数レコードが関連する","1つのテーブルは1レコードしか持てない","2つのテーブルが同一になる","列のデータ型を変更する"],ans:0,exp:"1:N リレーションシップは、1件の親レコードに対して複数の子レコードが紐づく関係です。"},
+  {id:"PL2-07",q:"Dataverse の『多対多（N:N）リレーションシップ』が必要になる場面はどれですか。",opts:["双方のテーブルで複数レコード同士が関連する場合","テーブルを削除する場合","列名を変更する場合","ビューを非公開にする場合"],ans:0,exp:"N:N リレーションシップは、両方のテーブルで1レコードが相手テーブルの複数レコードと関連する場合に使います。"},
+  {id:"PL2-08",q:"Dataverse で『計算列』と『ロールアップ列』の違いとして正しいものはどれですか。",opts:["計算列は同一レコードの値を計算し、ロールアップ列は関連レコードの集計値を返す","両者に違いはない","計算列はコード必須、ロールアップ列はノーコード","ロールアップ列はリアルタイムに更新される"],ans:0,exp:"計算列は同じレコード内の値で計算し、ロールアップ列は関連する子レコードの合計・件数等を集計します。"},
+  {id:"PL2-09",q:"Power Automate のクラウドフローで『スコープ』アクションを使う利点は何ですか。",opts:["複数のアクションをグループ化してエラーハンドリングしやすくする","フローを自動削除する","トリガーを無効にする","コネクタのライセンスを解除する"],ans:0,exp:"スコープでアクションをまとめることで、エラー時の処理やフローの可読性を向上させられます。"},
+  {id:"PL2-10",q:"Power Automate の『承認フロー』で並列承認を設定すると何が起きますか。",opts:["すべての承認者に同時に承認依頼が送られる","承認者が1人ずつ順番に回覧される","承認なしで自動完了する","フローがエラーになる"],ans:1,exp:"並列承認では、すべての承認者に同時に依頼が送られ、全員または任意の人数が承認するまで待機します。※設定により挙動が変わります。"},
+  {id:"PL2-11",q:"Power Apps キャンバスアプリで『委任（Delegation）』の概念が重要な理由は何ですか。",opts:["大量データをサーバー側で処理するか端末側で処理するかが変わるため","アプリの色が変わるため","ネットワーク速度が変わるため","ライセンスが不要になるため"],ans:0,exp:"委任可能な関数はサーバー側で処理され大量データでも効率的ですが、非委任関数はクライアント側で処理されるため件数制限があります。"},
+  {id:"PL2-12",q:"モデル駆動型アプリの『ダッシュボード』の役割として適切なものはどれですか。",opts:["複数のビューやグラフをまとめて表示し業務状況を一覧する","データベースを削除する","アプリのアイコンを変更する","セキュリティロールを作成する"],ans:0,exp:"ダッシュボードは、ビューやグラフを組み合わせて業務の全体像を把握するための画面です。"},
+  {id:"PL2-13",q:"Dataverse の『代替キー』の用途として適切なものはどれですか。",opts:["GUID以外の一意な値でレコードを識別する","テーブルを暗号化する","列を非表示にする","ビューの並び替え順を変える"],ans:0,exp:"代替キーを使うと、外部システム連携などでGUID以外のビジネスキーでレコードを特定できます。"},
+  {id:"PL2-14",q:"Power Automate でHTTPコネクタを使う場面として適切なものはどれですか。",opts:["標準コネクタがないREST APIに直接リクエストする","ExcelのVBAマクロを実行する","PCの電源を入れる","プリンターのドライバーを更新する"],ans:0,exp:"HTTPコネクタを使うと、標準コネクタが用意されていない外部APIを直接呼び出せます。"},
+  {id:"PL2-15",q:"Power Apps で『変数（Variable）』を使い分ける際、グローバル変数とコンテキスト変数の違いは何ですか。",opts:["グローバル変数はアプリ全体、コンテキスト変数は特定画面でのみ有効","両者に違いはない","コンテキスト変数はアプリ全体で有効","グローバル変数は特定画面でのみ有効"],ans:0,exp:"Set で定義するグローバル変数はアプリ全体、UpdateContext で定義するコンテキスト変数は画面内で有効です。"},
+  {id:"PL2-16",q:"Dataverse の『環境変数』の利点として適切なものはどれですか。",opts:["環境ごとに異なる値を設定でき、ソリューション移行時に便利","変数は一切変更できない","Power BIでしか使えない","テーブルの列数を制限する"],ans:0,exp:"環境変数を使うと、開発・テスト・本番など環境ごとに接続先やパラメータを切り替えられます。"},
+  {id:"PL2-17",q:"モデル駆動型アプリで『業務プロセス フロー（BPF）』を使う目的は何ですか。",opts:["ユーザーを段階的にガイドしてビジネスプロセスを標準化する","アプリを削除する","テーブルをエクスポートする","ネットワーク接続をテストする"],ans:0,exp:"BPFはステージとステップで構成され、ユーザーに決まった手順でデータ入力を促す仕組みです。"},
+  {id:"PL2-18",q:"Power Automate の『子フロー』を使う利点は何ですか。",opts:["共通処理を分離して再利用性と保守性を向上させる","フローの実行速度が必ず2倍になる","トリガーを2つ設定できる","コネクタが不要になる"],ans:0,exp:"子フローにより、共通のロジックを切り出して複数のフローから呼び出せ、保守性が向上します。"},
+  {id:"PL2-19",q:"Dataverse の『監査』機能を有効にする目的として適切なものはどれですか。",opts:["誰がいつどのデータを変更したかを追跡する","テーブルを自動削除する","パフォーマンスを向上させる","UIを自動生成する"],ans:0,exp:"監査を有効にすると、レコードの作成・更新・削除の履歴を追跡でき、コンプライアンスに役立ちます。"},
+  {id:"PL2-20",q:"Power Apps でコンポーネントライブラリを使う利点は何ですか。",opts:["再利用可能なUIコンポーネントを一元管理し複数アプリで共有する","アプリの実行速度が10倍になる","Dataverseのテーブルが自動作成される","ライセンスが不要になる"],ans:0,exp:"コンポーネントライブラリにより、ヘッダーやナビゲーション等のUIパーツを一元管理して再利用できます。"},
+  {id:"PL2-21",q:"Power Automate で『Do until』ループを使う場面として適切なものはどれですか。",opts:["特定の条件が満たされるまで処理を繰り返す","フローを一度だけ実行する","トリガーを無効にする","コネクタを削除する"],ans:0,exp:"Do until は、条件が True になるまでアクションを繰り返すループ構造です。"},
+  {id:"PL2-22",q:"Dataverse で『列レベルのセキュリティ』を使う場面として適切なものはどれですか。",opts:["特定の列のデータを特定のユーザーだけに見せたい場合","テーブル名を変更したい場合","ビューの色を変えたい場合","フォームのタブ順を変えたい場合"],ans:0,exp:"列レベルセキュリティ（フィールドセキュリティプロファイル）で、機密性の高い列へのアクセスを制限できます。"},
+  {id:"PL2-23",q:"モデル駆動型アプリでJavaScript Webリソースを使う目的として適切なものはどれですか。",opts:["フォームイベントに応じたカスタムロジックを実行する","Power BIレポートを作成する","テーブルを削除する","ネットワーク構成を変更する"],ans:0,exp:"JavaScript Webリソースを使うと、フォームの保存時や読み込み時などにカスタムロジックを実行できます。"},
+  {id:"PL2-24",q:"Power Automate で『並列分岐（Parallel Branch）』を使う利点は何ですか。",opts:["複数の処理を同時に実行して効率化できる","フローのステップ数を半分にする","エラーを自動修正する","コネクタの認証を省略する"],ans:0,exp:"並列分岐により、独立した複数のアクションを同時に実行し、フロー全体の処理時間を短縮できます。"},
+  {id:"PL2-25",q:"Dataverse の『選択肢（Choice）』列のグローバル選択肢を使う利点は何ですか。",opts:["複数のテーブルで同じ選択肢セットを共有・一元管理できる","選択肢は1テーブルでしか使えない","自動的にレポートが生成される","セキュリティロールが不要になる"],ans:0,exp:"グローバル選択肢を使うと、複数テーブルで同じ値セットを使い回しでき、変更時も一括反映されます。"},
+  {id:"PL2-26",q:"Power Apps キャンバスアプリの『コレクション（Collection）』の用途として適切なものはどれですか。",opts:["一時的なデータセットをアプリ内で操作する","データを永続的にDataverseに保存する","フローを自動トリガーする","アプリのアイコンを設定する"],ans:0,exp:"コレクションは、アプリのセッション中に一時的なテーブルとしてデータを保持・操作するための機能です。"},
+  {id:"PL2-27",q:"Dataverse で『カスケード動作（Cascade Behavior）』を設定する場面は何ですか。",opts:["親レコードの操作（削除・割り当て等）が子レコードにどう影響するか制御する","テーブルの表示名を変更する","ビューの列幅を調整する","環境変数の値を設定する"],ans:0,exp:"カスケード動作により、親レコードの削除時に子を一緒に削除するか、切り離すかなどを制御します。"},
+  {id:"PL2-28",q:"Power Automate の『式（Expression）』で utcNow() を使う場面として適切なものはどれですか。",opts:["現在のUTC日時を取得してタイムスタンプや期限計算に使う","フローを削除する","コネクタの名前を変更する","トリガーの種類を変える"],ans:0,exp:"utcNow() は現在のUTC日時を返す関数で、期限チェックやファイル名にタイムスタンプを入れる際に使います。"},
+  {id:"PL2-29",q:"モデル駆動型アプリで『コマンド バー』をカスタマイズする目的は何ですか。",opts:["ユーザーの操作に合わせた独自のボタンやアクションを追加する","テーブルを削除する","セキュリティロールを自動作成する","環境を切り替える"],ans:0,exp:"コマンドバーのカスタマイズにより、業務に必要な独自のボタンやアクションをフォームやビューに追加できます。"},
+  {id:"PL2-30",q:"Power Automate で『トリガー条件（Trigger Conditions）』を設定する利点は何ですか。",opts:["不要な実行を減らしAPI呼び出し回数やコストを削減する","フローの名前を変更する","コネクタを追加する","承認者を変更する"],ans:0,exp:"トリガー条件により、特定の条件を満たした場合のみフローが実行されるようになり、無駄な実行を防げます。"},
+  {id:"PL2-31",q:"Dataverse の『仮想テーブル』の特徴として適切なものはどれですか。",opts:["外部データソースのデータをDataverseのテーブルのように扱える","物理的にデータをコピーして保存する","オフラインでのみ使える","テーブルのセキュリティが無効になる"],ans:0,exp:"仮想テーブルは、外部のSQLやSharePoint等のデータをコピーせず、Dataverse のUIやAPIから参照できます。"},
+  {id:"PL2-32",q:"Power Apps で『Patch関数』を使う場面として適切なものはどれですか。",opts:["データソースのレコードを直接作成・更新する","画面を切り替える","変数を削除する","コレクションを表示する"],ans:0,exp:"Patch関数は、データソースのレコードを直接作成または更新する際に使います。Submit Form より細かい制御が可能です。"},
+  {id:"PL2-33",q:"Power Automate の『ソリューション対応クラウドフロー』の利点は何ですか。",opts:["環境間の移行やALMが容易になる","フローの実行速度が10倍になる","トリガーが不要になる","コネクタの認証が自動化される"],ans:0,exp:"ソリューション対応フローは、ソリューションに含めてエクスポート/インポートができ、ALMの管理が容易です。"},
+  {id:"PL2-34",q:"モデル駆動型アプリで『クイックビューフォーム』の役割は何ですか。",opts:["関連レコードの情報を親フォーム上にインラインで表示する","フォームを削除する","セキュリティロールを表示する","環境変数を編集する"],ans:0,exp:"クイックビューフォームを使うと、関連テーブルのレコード情報を親レコードのフォーム上に読み取り専用で表示できます。"},
+  {id:"PL2-35",q:"Power Automate で『Apply to each』を使う場面として適切なものはどれですか。",opts:["配列やコレクションの各項目に対して繰り返し処理を行う","単一の値を計算する","フローのトリガーを変更する","コネクタを削除する"],ans:0,exp:"Apply to each は、配列の各要素に対して同じアクションを繰り返し実行するループ構造です。"},
+  {id:"PL2-36",q:"Dataverse で『接続ロール』を使う目的は何ですか。",opts:["レコード間に柔軟な関連付けと役割を設定する","テーブルの列を削除する","セキュリティロールの代わりにする","ビューのフィルターを設定する"],ans:0,exp:"接続ロールにより、異なるテーブルのレコード間に『担当者』『上司』など役割付きの関連を作れます。"},
+  {id:"PL2-37",q:"Power Apps でオフライン機能を実装する際に重要な考慮点は何ですか。",opts:["ローカルキャッシュとの同期とコンフリクト解決","アプリの色設定","ネットワークケーブルの種類","モニターの解像度"],ans:0,exp:"オフライン対応では、データのローカル保存、オンライン復帰時の同期、コンフリクト解決の設計が重要です。"},
+  {id:"PL2-38",q:"Dataverse の『ビジネスユニット』の役割として適切なものはどれですか。",opts:["組織構造に沿ったデータアクセスの階層制御を行う","テーブルのデータ型を変更する","フォームの色を設定する","環境を削除する"],ans:0,exp:"ビジネスユニットは、組織の部門構造を反映し、セキュリティロールと組み合わせてデータアクセスを階層的に制御します。"},
+  {id:"PL2-39",q:"Power Automate で『エラー処理（Configure Run After）』を設定する目的は何ですか。",opts:["前のアクションが失敗・タイムアウトした場合の後続処理を定義する","フローを高速化する","コネクタを追加する","トリガーの条件を変更する"],ans:0,exp:"Configure Run After により、前のアクションの成功・失敗・スキップ・タイムアウトに応じて後続アクションの実行条件を制御できます。"},
+  {id:"PL2-40",q:"モデル駆動型アプリで『カスタム ページ（Custom Page）』を使う利点は何ですか。",opts:["キャンバスアプリのような自由なUIをモデル駆動型アプリに組み込める","セキュリティロールを自動作成する","テーブルを削除する","ビューの名前を変更する"],ans:0,exp:"カスタムページにより、キャンバスアプリのデザイン自由度をモデル駆動型アプリ内に取り込めます。"},
+  {id:"PL2-41",q:"Dataverse で『データのインポート』時にマッピングが重要な理由は何ですか。",opts:["ソースファイルの列とDataverseの列を正しく対応付けるため","インポート速度を上げるため","テーブルを自動作成するため","セキュリティを無効にするため"],ans:0,exp:"インポート時のマッピングにより、CSVやExcelの列がDataverseの正しい列に対応付けられます。"},
+  {id:"PL2-42",q:"Power Apps で『Navigate関数』と『Back関数』の違いは何ですか。",opts:["Navigateは指定画面に移動し、Backは直前の画面に戻る","両者に違いはない","Navigateはデータを保存し、Backは削除する","BackはアプリToを終了する"],ans:0,exp:"Navigate は特定の画面への遷移、Back は画面スタックの直前の画面に戻る関数です。"},
+  {id:"PL2-43",q:"Dataverse の『共有チーム（Shared Team）』の用途として適切なものはどれですか。",opts:["部門を横断してレコードへのアクセス権を柔軟に共有する","テーブルを削除する","環境を作成する","フォームを印刷する"],ans:0,exp:"共有チームは、ビジネスユニットを横断してレコードの共有アクセス権を付与する際に使います。"},
+  {id:"PL2-44",q:"Power Automate の『アダプティブカード（Adaptive Card）』を Teams で使う利点は何ですか。",opts:["リッチなUI要素を含む対話的な通知やフォームをTeamsに送信できる","Teams のチーム名を変更する","チャネルを削除する","メンバーのライセンスを変更する"],ans:0,exp:"アダプティブカードにより、ボタンやテキスト入力を含むリッチな通知をTeamsに送れます。"},
+  {id:"PL2-45",q:"モデル駆動型アプリで『関連グリッド（Subgrid）』の用途は何ですか。",opts:["親レコードのフォーム上に関連する子レコードの一覧を表示する","アプリのアイコンを設定する","セキュリティロールを表示する","環境変数を定義する"],ans:0,exp:"サブグリッドにより、親フォーム上で関連テーブルのレコードを一覧表示し、追加・編集もできます。"},
+  {id:"PL2-46",q:"Power Automate で『変数の初期化（Initialize Variable）』はどこで行いますか。",opts:["フローの最上位（トリガーの直後）で行う","ループの内部でのみ行う","フローの最後に行う","条件分岐の中でのみ行う"],ans:0,exp:"Initialize Variable はフローのトップレベルでのみ使用でき、ループや条件分岐の内部には配置できません。"},
+  {id:"PL2-47",q:"Dataverse の『Dataverse Search（旧 Relevance Search）』の利点は何ですか。",opts:["複数テーブルを横断した高速な全文検索ができる","テーブルを自動作成する","セキュリティを無効にする","列のデータ型を変更する"],ans:0,exp:"Dataverse Search は、複数テーブルをまたいで高速にキーワード検索でき、関連性の高い結果を返します。"},
+  {id:"PL2-48",q:"Power Apps の『Concurrent関数』を使う目的は何ですか。",opts:["複数のデータ読み込みを並列実行してパフォーマンスを向上させる","画面のレイアウトを変更する","変数を削除する","アプリを公開する"],ans:0,exp:"Concurrent関数により、複数のデータソース呼び出しを並列で実行し、画面読み込み時間を短縮できます。"},
+  {id:"PL2-49",q:"モデル駆動型アプリで『タイムライン コントロール』の用途は何ですか。",opts:["レコードに関連するアクティビティ（メール、電話、メモ等）を時系列で表示する","データベースをバックアップする","テーブルを削除する","環境を切り替える"],ans:0,exp:"タイムラインコントロールは、メール・電話・メモ・予定等のアクティビティ履歴を時系列で表示します。"},
+  {id:"PL2-50",q:"Power Platform の『ALM（Application Lifecycle Management）』における推奨プラクティスとして適切なものはどれですか。",opts:["マネージドソリューションで本番環境にデプロイし、開発はアンマネージドで行う","すべての変更を本番環境で直接行う","ソリューションを使わずにコンポーネントを個別移動する","テスト環境は不要"],ans:0,exp:"ALMの推奨は、開発環境でアンマネージド、本番環境にはマネージドソリューションでデプロイすることです。"}
+];
+
+/* PL-400: Power Platform Developer (50問) */
+const PL4_Q=[
+  {id:"PL4-01",q:"Dataverse の『プラグイン』とは何ですか。",opts:["サーバーサイドで実行されるカスタムビジネスロジック（C#）","クライアントサイドのJavaScript","Power Automateのフロー","Power BIのビジュアル"],ans:0,exp:"プラグインは、Dataverseのイベント（作成、更新等）に応じてサーバーサイドで実行されるC#コードです。"},
+  {id:"PL4-02",q:"プラグインの実行パイプラインで『Pre-Validation』ステージの特徴は何ですか。",opts:["トランザクション外で実行され、データベース操作の前に検証できる","データベース操作後に実行される","非同期でのみ実行される","UIイベントで実行される"],ans:0,exp:"Pre-Validation はトランザクションの外で実行され、早い段階で入力値の検証やキャンセルが可能です。"},
+  {id:"PL4-03",q:"プラグインの実行パイプラインで『Pre-Operation』と『Post-Operation』の違いは何ですか。",opts:["Pre-Operationはメイン操作の前、Post-Operationはメイン操作の後に実行される","両者に違いはない","Pre-Operationは非同期専用","Post-Operationは同期専用"],ans:0,exp:"Pre-Operation はデータベース操作の直前（トランザクション内）、Post-Operation はデータベース操作の直後に実行されます。"},
+  {id:"PL4-04",q:"プラグインで『IOrganizationService』を使う目的は何ですか。",opts:["Dataverse のデータ操作（CRUD）をコードから実行する","UIを描画する","Power BIレポートを作成する","メールクライアントを起動する"],ans:0,exp:"IOrganizationService は、プラグイン内からDataverseのレコードの作成・読取・更新・削除を行うインターフェースです。"},
+  {id:"PL4-05",q:"プラグインで『ITracingService』を使う目的は何ですか。",opts:["デバッグ用のトレースログを出力する","UIにメッセージを表示する","Power Automateフローを起動する","メールを送信する"],ans:0,exp:"ITracingService はプラグインの実行中にトレース情報を記録し、エラー発生時のデバッグに役立てます。"},
+  {id:"PL4-06",q:"Dataverse の『カスタム API』の用途として適切なものはどれですか。",opts:["独自のメッセージ/アクションをDataverse に登録し、フローやコードから呼び出す","UIを自動生成する","テーブルを物理削除する","ライセンスを変更する"],ans:0,exp:"カスタムAPIにより、独自のビジネスロジックをメッセージとして登録し、Power Automateやコードから呼び出せます。"},
+  {id:"PL4-07",q:"『Power Apps Component Framework（PCF）』コントロールとは何ですか。",opts:["TypeScriptで作成するカスタムUIコンポーネント","Power Automateのコネクタ","Dataverseのテーブル型","Power BIのデータセット"],ans:0,exp:"PCF は TypeScript と HTML/CSS で作成するカスタムUIコンポーネントで、キャンバス・モデル駆動型の両方で使えます。"},
+  {id:"PL4-08",q:"PCF コントロールの『init』メソッドの役割は何ですか。",opts:["コントロールの初期化処理を行う","コントロールを削除する","データベースに接続する","フローをトリガーする"],ans:0,exp:"init メソッドはコントロールがDOMに読み込まれた際に一度だけ呼ばれ、初期化処理を行います。"},
+  {id:"PL4-09",q:"PCF コントロールの『updateView』メソッドの役割は何ですか。",opts:["プロパティやデータが変更された際にUIを再描画する","コントロールを初期化する","データベースのスキーマを変更する","フローを停止する"],ans:0,exp:"updateView はプロパティ値が変更されるたびに呼ばれ、UIを最新の状態に再描画します。"},
+  {id:"PL4-10",q:"PCF コントロールの『destroy』メソッドの役割は何ですか。",opts:["コントロールがDOMから削除される際のクリーンアップ処理","コントロールを初期化する","データを保存する","フローをトリガーする"],ans:0,exp:"destroy はコントロールが画面から除去される際に呼ばれ、イベントリスナーの解除等のクリーンアップを行います。"},
+  {id:"PL4-11",q:"Dataverse の Web API の認証方式として推奨されるものはどれですか。",opts:["OAuth 2.0（Microsoft Entra ID）","Basic認証","APIキーのみ","認証不要"],ans:0,exp:"Dataverse Web API へのアクセスには、Microsoft Entra ID による OAuth 2.0 認証が推奨されます。"},
+  {id:"PL4-12",q:"Web API で OData クエリオプション『$expand』の用途は何ですか。",opts:["関連テーブルのデータを同時に取得する","レコードを削除する","テーブルを作成する","認証トークンを更新する"],ans:0,exp:"$expand を使うと、リレーションシップで関連するテーブルのデータを1回のリクエストで取得できます。"},
+  {id:"PL4-13",q:"Web API で『バッチリクエスト』を使う利点は何ですか。",opts:["複数の操作を1つのHTTPリクエストにまとめてネットワークオーバーヘッドを減らす","レスポンスのサイズを増やす","認証を省略する","テーブルを自動作成する"],ans:0,exp:"バッチリクエストにより、複数のCRUD操作を1リクエストで送信でき、パフォーマンスが向上します。"},
+  {id:"PL4-14",q:"Power Platform CLI（pac）の主な用途として適切なものはどれですか。",opts:["ソリューションの管理、PCFコントロールの作成、環境管理をCLIで行う","Power BIレポートを作成する","Teamsの会議を設定する","メールの署名を変更する"],ans:0,exp:"pac CLI は、ソリューションのエクスポート/インポート、PCF 開発、環境管理などを行うコマンドラインツールです。"},
+  {id:"PL4-15",q:"プラグインの『同期実行』と『非同期実行』の違いとして正しいものはどれですか。",opts:["同期はユーザー操作をブロックしてリアルタイムに実行、非同期はバックグラウンドで実行","両者に違いはない","同期は常に高速","非同期はエラーが出ない"],ans:0,exp:"同期プラグインはユーザーの操作をブロックして即座に実行、非同期はシステムがキューで処理します。"},
+  {id:"PL4-16",q:"プラグインで『IPluginExecutionContext』から取得できる情報として適切なものはどれですか。",opts:["入力パラメータ、メッセージ名、実行ユーザー情報など","Power BIのレポート名","Teamsのチャネル一覧","Outlookのメール一覧"],ans:0,exp:"IPluginExecutionContext から、トリガーされた操作の入力/出力パラメータ、メッセージ名、ユーザーID等を取得できます。"},
+  {id:"PL4-17",q:"プラグインの『イメージ（Entity Image）』の用途は何ですか。",opts:["操作前後のエンティティの属性値のスナップショットを取得する","画像ファイルを添付する","UIのスクリーンショットを撮る","テーブルのアイコンを設定する"],ans:0,exp:"Pre-Image / Post-Image により、更新や削除の前後のフィールド値を取得してロジックに利用できます。"},
+  {id:"PL4-18",q:"Dataverse の『Webhook』の特徴として適切なものはどれですか。",opts:["データ変更時に外部URLにHTTP POSTを送信する軽量な統合方式","プラグインの代わりにC#を実行する","UIを自動生成する","テーブルを暗号化する"],ans:0,exp:"Webhook は、Dataverseのイベント発生時に指定した外部エンドポイントにHTTPリクエストを送る仕組みです。"},
+  {id:"PL4-19",q:"Azure Functions と Dataverse を統合する一般的なパターンはどれですか。",opts:["WebhookやカスタムAPIからAzure Functionsを呼び出して処理を委譲する","Azure FunctionsでDataverseのUIを描画する","Azure FunctionsでPCFコントロールをホストする","Azure Functionsでプラグインをコンパイルする"],ans:0,exp:"Dataverse のイベントからWebhookやカスタムコネクタ経由でAzure Functionsを呼び出し、外部処理を行うパターンが一般的です。"},
+  {id:"PL4-20",q:"『ソリューション チェッカー』の目的として適切なものはどれですか。",opts:["カスタマイズやコードの品質問題を静的解析で検出する","ソリューションを自動デプロイする","テーブルを自動作成する","ライセンスを確認する"],ans:0,exp:"ソリューションチェッカーは、パフォーマンスや保守性に関する問題を静的解析で検出するツールです。"},
+  {id:"PL4-21",q:"モデル駆動型アプリのクライアントスクリプトで『formContext』を使う目的は何ですか。",opts:["フォームやフィールドの値・状態をプログラムで操作する","データベースのスキーマを変更する","Power Automateのフローを作成する","テーブルを削除する"],ans:0,exp:"formContext は、フォームの属性値の取得・設定、フィールドの表示/非表示、タブの展開/折りたたみ等に使います。"},
+  {id:"PL4-22",q:"クライアントスクリプトの『OnSave』イベントの用途として適切なものはどれですか。",opts:["レコード保存時にバリデーションや追加処理を実行する","アプリを起動する","テーブルを作成する","ビューのフィルターを変更する"],ans:0,exp:"OnSave イベントにハンドラーを登録し、保存前にバリデーションを行ったり保存をキャンセルしたりできます。"},
+  {id:"PL4-23",q:"クライアントスクリプトで『setVisible』メソッドを使う目的は何ですか。",opts:["フィールドやセクションの表示/非表示を動的に制御する","データベースのレコードを削除する","フローを起動する","環境を切り替える"],ans:0,exp:"setVisible でフォーム上のフィールドやセクションを条件に応じて表示/非表示に切り替えられます。"},
+  {id:"PL4-24",q:"PCF コントロールの『マニフェストファイル（ControlManifest.Input.xml）』の役割は何ですか。",opts:["コントロールのプロパティ、バインド、リソースを定義する","コントロールのUIを描画する","データベースに接続する","フローをトリガーする"],ans:0,exp:"マニフェストファイルで、コントロール名、プロパティ定義、必要なリソース（CSS、画像等）を宣言します。"},
+  {id:"PL4-25",q:"Power Apps の『カスタムコネクタ』を作成する際に必要なものは何ですか。",opts:["対象APIのOpenAPI（Swagger）定義または手動でのAPI定義","Power BIのレポート","Dataverseのビュー","PCFコントロール"],ans:0,exp:"カスタムコネクタ作成には、OpenAPI定義のインポートまたは手動でのエンドポイント・認証・操作の定義が必要です。"},
+  {id:"PL4-26",q:"カスタムコネクタで『ポリシーテンプレート』を使う目的は何ですか。",opts:["リクエストやレスポンスの変換・検証ルールを適用する","コネクタの名前を変更する","テーブルを作成する","ライセンスを管理する"],ans:0,exp:"ポリシーテンプレートにより、ヘッダーの設定、URLの書き換え、レスポンスの変換などを宣言的に適用できます。"},
+  {id:"PL4-27",q:"Power Automate の『カスタムコネクタのトリガー』を実装する際のパターンとして一般的なものはどれですか。",opts:["Webhook トリガーまたはポーリングトリガー","UIボタンのクリック","PCFコントロールのinit","プラグインのPre-Validation"],ans:0,exp:"カスタムコネクタのトリガーは、外部サービスからの Webhook 通知またはポーリングで新データを検知するパターンが一般的です。"},
+  {id:"PL4-28",q:"Azure DevOps と Power Platform の CI/CD 統合で使うツールとして適切なものはどれですか。",opts:["Power Platform Build Tools（Azure DevOps 拡張機能）","Power BI Desktop","Excel VBA","Microsoft Paint"],ans:0,exp:"Power Platform Build Tools は Azure DevOps のタスクとしてソリューションのエクスポート、パック、デプロイを自動化します。"},
+  {id:"PL4-29",q:"GitHub Actions で Power Platform の CI/CD を行う場合に使うものは何ですか。",opts:["Power Platform Actions for GitHub","GitHub Pages","GitHub Wiki","GitHub Gist"],ans:0,exp:"Power Platform Actions for GitHub により、GitHub のワークフローでソリューションのビルド・デプロイを自動化できます。"},
+  {id:"PL4-30",q:"プラグインの『Shared Variables』の用途は何ですか。",opts:["同一パイプライン内の複数のプラグインステップ間でデータを共有する","プラグイン間でUIを共有する","環境変数を設定する","テーブルのスキーマを変更する"],ans:0,exp:"Shared Variables を使うと、Pre-Validation → Pre-Operation → Post-Operation 間でデータを受け渡せます。"},
+  {id:"PL4-31",q:"『Plugin Registration Tool』の主な用途は何ですか。",opts:["プラグインやWebhookをDataverseに登録・管理する","UIを設計する","Power BIレポートを作成する","テーブルのデータを編集する"],ans:0,exp:"Plugin Registration Tool で、プラグインアセンブリの登録、ステップの設定、Webhook の登録を行います。"},
+  {id:"PL4-32",q:"Dataverse の『メッセージ（Message）』の例として適切なものはどれですか。",opts:["Create、Update、Delete、Retrieve","GET、POST、PUT、PATCH","SELECT、INSERT、UPDATE、DELETE","Start、Stop、Pause、Resume"],ans:0,exp:"Dataverse のプラグインは Create, Update, Delete, Retrieve 等のメッセージに対してトリガーされます。"},
+  {id:"PL4-33",q:"プラグインの『Isolation Mode』で『Sandbox』の特徴は何ですか。",opts:["部分信頼で実行され、外部リソースへのアクセスが制限される","完全信頼で何でも実行できる","UIを直接操作できる","ファイルシステムに自由にアクセスできる"],ans:0,exp:"Sandbox モードは部分信頼で実行され、外部URLへのHTTPアクセスは可能ですが、ファイルシステム等へのアクセスは制限されます。"},
+  {id:"PL4-34",q:"Web API の FetchXML クエリの利点として適切なものはどれですか。",opts:["集計やグループ化など複雑なクエリをXMLで表現できる","JSONよりファイルサイズが小さい","認証が不要になる","テーブルを自動作成できる"],ans:0,exp:"FetchXML は、OData では表現しにくい集計、グループ化、リンクエンティティの複雑な条件をXMLで記述できます。"},
+  {id:"PL4-35",q:"Dataverse の『仮想エンティティデータプロバイダー』を開発する際に使うものは何ですか。",opts:["プラグインとして作成し、外部データソースへのCRUD操作を実装する","Power BIのカスタムビジュアル","PCFコントロール","カスタムコネクタ"],ans:0,exp:"カスタム仮想エンティティデータプロバイダーは、プラグインとして外部データへのRetrieve/RetrieveMultiple等を実装します。"},
+  {id:"PL4-36",q:"Power Platform のテスト自動化で『Power Apps Test Engine』の用途は何ですか。",opts:["キャンバスアプリのUIテストを自動化する","プラグインのユニットテストを行う","PCFコントロールをビルドする","ソリューションをエクスポートする"],ans:0,exp:"Power Apps Test Engine は、キャンバスアプリの画面操作を自動化してテストするためのフレームワークです。"},
+  {id:"PL4-37",q:"プラグインの単体テストで推奨されるアプローチは何ですか。",opts:["IOrganizationServiceやContextをモックしてテストする","本番環境で直接テストする","テストは不要","Power BIでテスト結果を表示する"],ans:0,exp:"プラグインの単体テストでは、FakeXrmEasy等を使ってDataverseのサービスやコンテキストをモックします。"},
+  {id:"PL4-38",q:"PCF コントロールで React を使う際の推奨パターンは何ですか。",opts:["Virtual Control（Reactベースの仮想コントロール）フレームワークを使う","jQueryで全てを実装する","Power Automateから呼び出す","C#で実装する"],ans:0,exp:"PCF の Virtual Control フレームワークにより、React コンポーネントをPCF コントロールとしてネイティブに使えます。"},
+  {id:"PL4-39",q:"Dataverse の『Elastic Table（弾力テーブル）』の特徴は何ですか。",opts:["大量データやIoTデータ向けに水平スケーリングできるテーブル","標準テーブルと完全に同じ","Power BIでしか使えない","セキュリティロールが適用されない"],ans:0,exp:"Elastic Table は Azure Cosmos DB を基盤とし、大量データのスケーラブルな読み書きに対応します。"},
+  {id:"PL4-40",q:"プラグインで『InvalidPluginExecutionException』をスローする目的は何ですか。",opts:["ユーザーにエラーメッセージを表示して操作をキャンセルする","プラグインを自動修正する","テーブルを削除する","フローを起動する"],ans:0,exp:"この例外をスローすると、ユーザーにカスタムエラーメッセージが表示され、操作がロールバックされます。"},
+  {id:"PL4-41",q:"Dataverse の『ChangeTracking（変更追跡）』の用途は何ですか。",opts:["前回の同期以降に変更されたデータだけを効率的に取得する","すべてのレコードを毎回全件取得する","テーブルを自動削除する","UIを再描画する"],ans:0,exp:"変更追跡を有効にすると、差分データのみを取得でき、外部システムとの同期が効率化されます。"},
+  {id:"PL4-42",q:"Power Platform の『環境変数』をプラグインで参照する方法は何ですか。",opts:["environmentvariabledefinition / environmentvariablevalue テーブルをクエリする","web.configファイルを読む","appsettings.jsonを参照する","レジストリを読む"],ans:0,exp:"プラグインでは、環境変数の定義テーブルと値テーブルをOrganizationServiceで取得して参照します。"},
+  {id:"PL4-43",q:"『Dataverse Accelerator（データバース アクセラレータ）アプリ』の用途は何ですか。",opts:["開発者がすばやくテーブルやプラグインのテスト、API実行を行うツール","Power BIのダッシュボード","Teamsのチャットボット","Outlookのアドイン"],ans:0,exp:"Dataverse Accelerator アプリは、テーブル作成やWebAPIのテスト実行を素早く行うための開発者向けツールです。"},
+  {id:"PL4-44",q:"カスタムコネクタで『OAuth 2.0 認証』を設定する際に必要な情報はどれですか。",opts:["Client ID、Client Secret、Authorization URL、Token URL","ユーザー名とパスワードだけ","APIキーだけ","認証情報は不要"],ans:0,exp:"OAuth 2.0 認証では、Microsoft Entra ID 等のアプリ登録から Client ID/Secret と認証/トークンURLを設定します。"},
+  {id:"PL4-45",q:"Power Platform で『マネージドID（Managed Identity）』を使う利点は何ですか。",opts:["資格情報をコードに含めずにAzureリソースに安全にアクセスできる","常にパスワードをハードコードする","認証が不要になる","すべてのユーザーが管理者になる"],ans:0,exp:"マネージドIDにより、プラグインやAzure Functionsから資格情報を管理せずにAzureリソースにアクセスできます。"},
+  {id:"PL4-46",q:"プラグインの『ステップ登録』で指定する『フィルター属性』の目的は何ですか。",opts:["特定のフィールドが変更された場合のみプラグインを実行する","すべての操作でプラグインを実行する","プラグインを削除する","テーブルの名前を変更する"],ans:0,exp:"フィルター属性を設定すると、指定したフィールドが変更されたときだけプラグインが発火し、パフォーマンスが向上します。"},
+  {id:"PL4-47",q:"Power Platform の『SolutionPackager』ツールの用途は何ですか。",opts:["ソリューションZIPファイルをソースコード管理に適した個別ファイルに展開する","ソリューションを自動実行する","テーブルのデータをバックアップする","PCFコントロールをテストする"],ans:0,exp:"SolutionPackager でソリューションを個別XMLファイルに展開し、Git等でバージョン管理できます。"},
+  {id:"PL4-48",q:"Dataverse の『Service Protection Limits』に引っかかった場合の対処として適切なものはどれですか。",opts:["リトライロジックとバッチ処理を実装してリクエスト数を最適化する","制限を無視して大量リクエストを送り続ける","APIの利用を完全に停止する","テーブルを削除する"],ans:0,exp:"サービス保護制限に対しては、エクスポネンシャルバックオフ付きリトライやバッチリクエストで対応します。"},
+  {id:"PL4-49",q:"『Application User（アプリケーションユーザー）』の用途として適切なものはどれですか。",opts:["サービスプリンシパルを使った非対話型のAPI接続に利用する","エンドユーザーとしてUIにログインする","Power BIレポートを閲覧する","Teamsの会議に参加する"],ans:0,exp:"アプリケーションユーザーは、S2S（Server-to-Server）認証で人の介在なくDataverseにアクセスする際に使います。"},
+  {id:"PL4-50",q:"PCF コントロールをソリューションに追加してデプロイする手順として正しいものはどれですか。",opts:["pac pcf push またはソリューションにパッケージしてインポートする","HTMLファイルをSharePointにアップロードする","Power BIにインポートする","Teamsアプリとして公開する"],ans:0,exp:"PCF コントロールは pac pcf push で直接デプロイするか、ソリューションに追加してインポートします。"}
+];
+
+/* Exam data mapping */
+const EXAMS = {
+  PL9: { data: PL9_Q, label: 'PL-900', badge: 'b-pl9', color: 'var(--c-pl9)' },
+  AB9: { data: AB9_Q, label: 'AB-900', badge: 'b-ab9', color: 'var(--c-ab9)' },
+  PL2: { data: PL2_Q, label: 'PL-200', badge: 'b-pl2', color: 'var(--c-pl2)' },
+  PL4: { data: PL4_Q, label: 'PL-400', badge: 'b-pl4', color: 'var(--c-pl4)' }
+};
+
 /* STATE */
-let qs=[],ans=[],cur=0,sec=0,tint=null,eType='PL',eCount=20;
+let qs=[],ans=[],cur=0,sec=0,tint=null,eType='PL9',eCount=50;
 
 function selT(el){
   document.querySelectorAll('#tg .sel').forEach(c=>c.classList.remove('on'));
@@ -328,9 +454,12 @@ function selC(el){
 function shuf(a){return [...a].sort(()=>Math.random()-.5);}
 
 function startExam(){
-  let pool=eType==='PL'?[...PL_Q]:eType==='AB'?[...AB_Q]:[...PL_Q,...AB_Q];
-  pool=shuf(pool);
-  qs=pool.slice(0,Math.min(eCount,pool.length));
+  const exam = EXAMS[eType];
+  let pool = [...exam.data];
+  if(eCount===20){
+    pool = shuf(pool).slice(0,20);
+  }
+  qs=pool;
   ans=new Array(qs.length).fill(null);
   cur=0;sec=0;
   clearInterval(tint);
@@ -345,13 +474,15 @@ function tick(){
 }
 function render(){
   const q=qs[cur],n=qs.length;
+  const exam = EXAMS[eType];
   document.getElementById('qid').textContent=q.id;
   document.getElementById('qmeta').textContent=(cur+1)+' / '+n+' 問';
   document.getElementById('prog').style.width=Math.round((cur/n)*100)+'%';
+  document.getElementById('prog').style.background=exam.color;
   document.getElementById('qtxt').textContent=q.q;
   const badge=document.getElementById('badge');
-  if(q.id.startsWith('PL')){badge.className='badge b-pl';badge.textContent='PL-900';}
-  else{badge.className='badge b-ab';badge.textContent='AB-900';}
+  badge.className='badge '+exam.badge;
+  badge.textContent=exam.label;
   const opts=document.getElementById('opts');
   opts.innerHTML='';
   ['A','B','C','D'].forEach((lbl,i)=>{
